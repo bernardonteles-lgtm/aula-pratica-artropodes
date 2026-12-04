@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de funções lineares</title>
+<script>try{var l=localStorage.getItem('fl-lang');if(l==='pt'||l==='de'||l==='both')document.documentElement.setAttribute('data-lang',l)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday learning: calm and exact, like a good bilingual school book
+   IDEA   a German Arbeitsblatt on Karopapier, with the book's red slope triangles
+   PICTURE a large live grid: move m and c and watch the line, its triangle and its intercept
+   COLOUR white paper and ink; carmine = declive/Steigung m, prussian = ordenada/y-Achsenabschnitt c; teal, orange, violet name other lines
+   TYPE   Source Sans 3 for text and titles, Source Serif 4 italic for variables
+   LAYOUT title and language switch on top; graph left, equation and sliders right; phone: title, graph, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181d,#e8e6e1);--mut:light-dark(#585d65,#a4a8ae);--rule:light-dark(#cfd4da,#30353c);--grid:light-dark(#e2e7ec,#242a30);--pane:light-dark(#f5f6f7,#1a1d21);--m:light-dark(#c1121f,#ff6b6b);--c:light-dark(#0b4f8a,#6cb4ff);--k2:light-dark(#00897b,#2bb3a3);--k3:light-dark(#c45f00,#e57a1e);--k4:light-dark(#6a4ce2,#9887ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+h1,h2,h3,h4{line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+h4{font-size:17px;font-weight:700}
+p{margin:0 0 .7em}
+var{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:1.06em}
+.mv{color:var(--m)}.cv{color:var(--c)}
+.nw{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.08;margin:0 .12em}
+.fr>span+span{border-top:1px solid currentColor}
+[data-lang=pt] .de,[data-lang=de] .pt{display:none!important}
+[data-lang=both] .t>.de::before{content:" / ";color:var(--mut)}
+[data-lang=both] h1>.de,[data-lang=both] h2>.de,[data-lang=both] h3>.de{display:block;font-weight:400;color:var(--mut);font-size:.7em;margin-top:.25em}
+[data-lang=both] .st>.de{display:block;margin-top:.3em}
+.de p,.de li{hyphens:auto}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;border-radius:0}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:30px 0 20px}
+.hrow{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.lead{margin:12px 0 0;max-width:62ch;color:var(--mut)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);flex:none}
+.seg button{min-height:44px;padding:0 16px;border:0;background:var(--bg);color:var(--ink);font-size:16px;font-weight:600}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.navbar{background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);z-index:5}
+@media(min-width:900px){.navbar{position:sticky;top:0}html{scroll-padding-top:64px}}
+.toc{display:flex;gap:2px 22px;overflow-x:auto;white-space:nowrap;font-weight:600;font-size:16px}
+.toc a{flex:none;text-decoration:none;padding:12px 0}
+.toc a:hover{text-decoration:underline}
+[data-lang=both] .toc .de{display:none}
+</style>
+<header class="top"><div class="w">
+  <div class="hrow">
+    <div>
+      <h1><span class="pt">Funções lineares</span><span class="de" lang="de">Lineare Funktionen</span></h1>
+      <p class="lead st"><span class="pt">Ficha de estudo do capítulo III do manual (pp. 60–78): gráficos, funções, declive, funções afins e proporcionalidade. Primeiro a explicação, depois 20 exercícios, cada um com a solução e uma explicação passo a passo.</span><span class="de" lang="de">Lernblatt zu Kapitel III des Buches (S. 60–78): Graphen, Funktionen, Steigung, lineare Funktionen und Proportionalität. Erst die Erklärung, dann 20 Aufgaben, jeweils mit Lösung und Schritt-für-Schritt-Erklärung.</span></p>
+    </div>
+    <div class="seg" id="lang" role="group" aria-label="Idioma / Sprache">
+      <button type="button" data-l="pt" aria-pressed="false">PT</button><button type="button" data-l="de" aria-pressed="false">DE</button><button type="button" data-l="both" aria-pressed="true">PT + DE</button>
+    </div>
+  </div>
+</div></header>
+
+<div class="navbar"><nav class="toc w" aria-label="Secções / Abschnitte">
+  <a href="#explorar"><span class="pt">Experimentar</span><span class="de">Ausprobieren</span></a>
+  <a href="#vocab"><span class="pt">Vocabulário</span><span class="de">Wortschatz</span></a>
+  <a href="#s1">1 <span class="pt">Gráficos</span><span class="de">Graphen</span></a>
+  <a href="#s2">2 <span class="pt">Funções</span><span class="de">Funktionen</span></a>
+  <a href="#s3">3 <span class="nw">y = m·x</span></a>
+  <a href="#s4">4 <span class="nw">y = m·x + c</span></a>
+  <a href="#s5">5 <span class="pt">Proporcionalidade</span><span class="de">Proportionalität</span></a>
+  <a href="#ex"><span class="pt">Exercícios</span><span class="de">Aufgaben</span></a>
+</nav></div>
+
+<style>
+.xp{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px 44px;padding-top:30px;padding-bottom:40px;align-items:start}
+@media(max-width:860px){.xp{grid-template-columns:minmax(0,1fr)}}
+.eq{font-size:clamp(32px,4.2vw,46px);font-weight:600;line-height:1.1;margin:14px 0 18px;white-space:nowrap}
+.eq var{font-size:1.04em}
+.sl{margin:0 0 6px}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.sl output{font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;background:var(--bg);border:3px solid currentColor}
+input[type=range]::-moz-range-track{height:4px;background:currentColor}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:0;background:var(--bg);border:3px solid currentColor}
+#sm{color:var(--m)}#sc{color:var(--c)}
+.ro{margin-top:12px}
+.ro p{margin:0 0 10px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pre button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:16px}
+.pre button:hover{background:var(--pane)}
+.key{font-size:15px;color:var(--mut);margin-top:14px}
+</style>
+<section id="explorar" class="w xp">
+  <div class="fig" data-g="x" data-alt="Reta y = m·x + c"></div>
+  <div>
+    <h2><span class="pt">Experimenta</span><span class="de" lang="de">Probier es aus</span></h2>
+    <p class="eq" id="eq" aria-live="polite"><var>y</var> = <span class="mv">1,5<var>x</var></span> + <span class="cv">1</span></p>
+    <div class="sl">
+      <label for="sm"><span><span class="t"><span class="pt">Declive</span><span class="de">Steigung</span></span> <var>m</var></span><output id="om">1,5</output></label>
+      <input id="sm" type="range" min="-3" max="3" step="0.25" value="1.5">
+    </div>
+    <div class="sl">
+      <label for="sc"><span><span class="t"><span class="pt">Ordenada na origem</span><span class="de">y-Achsenabschnitt</span></span> <var>c</var></span><output id="oc">1</output></label>
+      <input id="sc" type="range" min="-4" max="4" step="0.5" value="1">
+    </div>
+    <div class="ro" id="ro">
+      <p class="pt"><span class="mv"><var>m</var> = 1,5</span>: por cada 1 para a direita, a reta sobe 1,5.<br><span class="cv"><var>c</var> = 1</span>: corta o eixo dos <var>y</var> em (0|1).<br>Não é proporcional: não passa na origem.</p>
+      <p class="de" lang="de"><span class="mv"><var>m</var> = 1,5</span>: Pro 1 nach rechts geht es 1,5 nach oben.<br><span class="cv"><var>c</var> = 1</span>: Die Gerade schneidet die <var>y</var>-Achse in (0|1).<br>Nicht proportional: Die Gerade geht nicht durch den Ursprung.</p>
+    </div>
+    <div class="pre" id="pre">
+      <button type="button" data-m="2" data-c="0">y = 2x</button><button type="button" data-m="2" data-c="3">y = 2x + 3</button><button type="button" data-m="-0.5" data-c="1">y = −0,5x + 1</button><button type="button" data-m="0" data-c="3">y = 3</button>
+    </div>
+    <p class="key st"><span class="pt">Em toda a ficha, vermelho é o declive <var>m</var> e azul é a ordenada na origem <var>c</var>.</span><span class="de" lang="de">Auf dem ganzen Blatt ist Rot die Steigung <var>m</var> und Blau der <var>y</var>-Achsenabschnitt <var>c</var>.</span></p>
+  </div>
+</section>
+
+<style>
+.th{padding-top:40px;padding-bottom:44px;border-top:1px solid var(--rule)}
+.pg{color:var(--mut);font-size:15px;margin:8px 0 20px}
+[data-lang=both] .bi{display:grid;gap:12px 40px}
+@media(min-width:760px){[data-lang=both] .bi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}[data-lang=both] .bi>.de{border-left:1px solid var(--rule);padding-left:24px}}
+@media(max-width:759px){[data-lang=both] .bi>.de{border-top:1px dashed var(--rule);padding-top:12px}}
+.bi ul,.bi ol{margin:0 0 .7em;padding-left:1.3em}
+.bi li{margin:.2em 0}
+.figrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 44px;margin-top:26px;align-items:start}
+@media(max-width:860px){.figrow{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--mut);margin-top:8px}
+.fig{position:relative;width:100%}
+.fig svg{display:block}
+.fig text{font-family:"Source Sans 3",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--halo,var(--bg));stroke-width:4px;stroke-linejoin:round}
+.fig text.nm{font-family:"Source Serif 4",serif;font-style:italic;font-weight:600;font-size:17px}
+.fig text.an{font-style:italic;font-family:"Source Serif 4",serif;font-size:15px}
+.fig text.tl{fill:var(--m);font-weight:700}
+.fig text.cl{fill:var(--c);font-weight:700}
+.fig text.b{font-weight:700}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}
+.minis.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minis.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}.minis.n3{grid-template-columns:minmax(0,1fr)}}
+.minis figcaption{text-align:center;margin-top:4px}
+.box{border:1.5px solid var(--ink);padding:16px 20px}
+.box h4{margin-bottom:10px}
+.box ul{margin:0;padding-left:1.2em}
+.box li{margin:.25em 0}
+.box .at{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+[data-lang=both] .box>.de{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
+.sc{overflow-x:auto}
+table{border-collapse:collapse}
+.vt{margin:8px 0 12px}
+.vt th,.vt td{border:1px solid var(--rule);padding:6px 12px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vt th{background:var(--pane);font-weight:600;text-align:left}
+.vt td.e{min-width:3.4em}
+.vt td.bad{box-shadow:inset 0 0 0 2px var(--m)}
+.voc{width:100%;font-size:16px}
+.voc th,.voc td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule)}
+.voc thead th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:1.5px solid var(--ink)}
+.voc td:first-child{font-weight:600}
+.voc .n{color:var(--mut);font-size:15px}
+.vocg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px 44px;margin-top:20px;align-items:start}
+@media(max-width:900px){.vocg{grid-template-columns:minmax(0,1fr)}}
+.sum{width:100%;margin-top:26px;font-size:16px}
+.sum th,.sum td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}
+.sum thead th{border-bottom:1.5px solid var(--ink);font-size:17px}
+.sum tbody th{font-weight:600;color:var(--mut)}
+[data-lang=both] .sum .de{display:block;color:var(--mut)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.stack th,.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--mut)}}
+</style>
+
+<section id="vocab" class="th"><div class="w">
+  <h2><span class="pt">Vocabulário: alemão e português</span><span class="de" lang="de">Wortschatz: Deutsch und Portugiesisch</span></h2>
+  <div class="vocg">
+    <table class="voc stack">
+      <thead><tr><th>Deutsch</th><th>Português</th><th><span class="t"><span class="pt">Nota</span><span class="de">Hinweis</span></span></th></tr></thead>
+      <tbody>
+        <tr><td lang="de">Koordinatensystem</td><td data-l="PT">referencial cartesiano</td><td class="n"></td></tr>
+        <tr><td lang="de">x-Achse, y-Achse</td><td data-l="PT">eixo dos <var>x</var> (abcissas), eixo dos <var>y</var> (ordenadas)</td><td class="n"></td></tr>
+        <tr><td lang="de">Ursprung O(0|0)</td><td data-l="PT">origem O(0|0)</td><td class="n"></td></tr>
+        <tr><td lang="de">Punkt P(x|y), Wertepaar</td><td data-l="PT">ponto P(<var>x</var>|<var>y</var>), par de valores</td><td class="n st" data-l="Nota"><span class="pt">Em Portugal escreve-se P(<var>x</var>, <var>y</var>).</span><span class="de" lang="de">In Portugal schreibt man P(<var>x</var>, <var>y</var>).</span></td></tr>
+        <tr><td lang="de">Wertetabelle</td><td data-l="PT">tabela de valores</td><td class="n"></td></tr>
+        <tr><td lang="de">Graph</td><td data-l="PT">gráfico</td><td class="n"></td></tr>
+        <tr><td lang="de">Zuordnung</td><td data-l="PT">correspondência</td><td class="n"></td></tr>
+        <tr><td lang="de">Funktion</td><td data-l="PT">função</td><td class="n st" data-l="Nota"><span class="pt">A cada <var>x</var> corresponde um único <var>y</var>.</span><span class="de" lang="de">Jedem <var>x</var> genau ein <var>y</var>.</span></td></tr>
+        <tr><td lang="de">Vorschrift, Funktionsgleichung</td><td data-l="PT">regra, expressão da função</td><td class="n"></td></tr>
+        <tr><td lang="de">Gerade, Ursprungsgerade</td><td data-l="PT">reta, reta que passa na origem</td><td class="n"></td></tr>
+        <tr><td lang="de">Steigung <var class="mv">m</var></td><td data-l="PT">declive <var class="mv">m</var></td><td class="n st" data-l="Nota"><span class="pt">Em Portugal é o <var>a</var> de <var>y</var> = <var>ax</var> + <var>b</var>.</span><span class="de" lang="de">In Portugal das <var>a</var> in <var>y</var> = <var>ax</var> + <var>b</var>.</span></td></tr>
+        <tr><td lang="de">Steigungsdreieck</td><td data-l="PT">triângulo do declive</td><td class="n"></td></tr>
+        <tr><td lang="de">y-Achsenabschnitt <var class="cv">c</var></td><td data-l="PT">ordenada na origem <var class="cv">c</var></td><td class="n st" data-l="Nota"><span class="pt">Em Portugal é o <var>b</var> de <var>y</var> = <var>ax</var> + <var>b</var>.</span><span class="de" lang="de">In Portugal das <var>b</var> in <var>y</var> = <var>ax</var> + <var>b</var>.</span></td></tr>
+        <tr><td lang="de">lineare Funktion <span class="nw"><var>y</var> = <var>m</var>·<var>x</var> + <var>c</var></span></td><td data-l="PT">função afim <span class="nw"><var>y</var> = <var>ax</var> + <var>b</var></span></td><td class="n st" data-l="Nota"><span class="pt"><b>Cuidado:</b> em Portugal, «função linear» é só <var>y</var> = <var>ax</var>.</span><span class="de" lang="de"><b>Vorsicht:</b> „função linear“ ist in Portugal nur <var>y</var> = <var>ax</var>.</span></td></tr>
+        <tr><td lang="de">proportional</td><td data-l="PT">diretamente proporcional</td><td class="n"></td></tr>
+        <tr><td lang="de">antiproportional</td><td data-l="PT">inversamente proporcional</td><td class="n"></td></tr>
+        <tr><td lang="de">Hyperbel</td><td data-l="PT">hipérbole</td><td class="n"></td></tr>
+        <tr><td lang="de">parallel, orthogonal</td><td data-l="PT">paralelas, perpendiculares</td><td class="n"></td></tr>
+        <tr><td lang="de">steigen, fallen</td><td data-l="PT">subir (crescente), descer (decrescente)</td><td class="n"></td></tr>
+        <tr><td lang="de">Punktprobe</td><td data-l="PT">verificar se um ponto pertence ao gráfico</td><td class="n"></td></tr>
+      </tbody>
+    </table>
+    <div>
+      <h3><span class="pt">O que pedem as perguntas</span><span class="de" lang="de">Was die Aufgaben verlangen</span></h3>
+      <table class="voc" style="margin-top:12px">
+        <thead><tr><th>Deutsch</th><th>Português</th></tr></thead>
+        <tbody>
+          <tr><td lang="de">Begründe</td><td>justifica</td></tr>
+          <tr><td lang="de">Berechne</td><td>calcula</td></tr>
+          <tr><td lang="de">Bestimme</td><td>determina</td></tr>
+          <tr><td lang="de">Gib … an</td><td>indica</td></tr>
+          <tr><td lang="de">Prüfe, Untersuche</td><td>verifica, investiga</td></tr>
+          <tr><td lang="de">Zeichne</td><td>desenha</td></tr>
+          <tr><td lang="de">Ergänze</td><td>completa</td></tr>
+          <tr><td lang="de">Übertrage ins Heft</td><td>copia para o caderno</td></tr>
+          <tr><td lang="de">Lies … ab</td><td>lê no gráfico</td></tr>
+          <tr><td lang="de">näherungsweise, etwa</td><td>aproximadamente</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section id="s1" class="th"><div class="w">
+  <h2><span class="pt">1 Gráficos no referencial</span><span class="de" lang="de">1 Graphen im Koordinatensystem</span></h2>
+  <p class="pg"><span class="t"><span class="pt">Manual, pp. 60–63</span><span class="de">Buch, S. 60–63</span></span></p>
+  <div class="bi">
+    <div class="pt">
+      <p>Um referencial tem dois eixos perpendiculares: o <b>eixo dos <var>x</var></b> (horizontal) e o <b>eixo dos <var>y</var></b> (vertical). Cruzam-se na <b>origem</b> O(0|0).</p>
+      <p>Cada ponto escreve-se <b>P(<var>x</var>|<var>y</var>)</b>: primeiro o <var>x</var> (quanto andas para a direita ou para a esquerda), depois o <var>y</var> (quanto sobes ou desces). Em Portugal escreve-se P(<var>x</var>, <var>y</var>); o manual alemão usa uma barra para não se confundir com a vírgula decimal, como em P(12|6,4).</p>
+      <p>Quando duas grandezas estão ligadas, como a hora e a temperatura, cada par de valores da tabela é um ponto. Para fazer o gráfico:</p>
+      <ol><li>desenha os eixos, dá-lhes nome e escolhe uma escala;</li><li>marca cada par de valores como ponto P(<var>x</var>|<var>y</var>);</li><li>une os pontos com uma linha. Assim consegues ler valores intermédios, aproximados.</li></ol>
+    </div>
+    <div class="de" lang="de">
+      <p>Ein Koordinatensystem hat zwei Achsen, die senkrecht aufeinander stehen: die <b><var>x</var>-Achse</b> (waagerecht) und die <b><var>y</var>-Achse</b> (senkrecht). Sie schneiden sich im <b>Ursprung</b> O(0|0).</p>
+      <p>Jeder Punkt wird als <b>P(<var>x</var>|<var>y</var>)</b> geschrieben: zuerst der <var>x</var>-Wert (wie weit nach rechts oder links), dann der <var>y</var>-Wert (wie weit nach oben oder unten). Der senkrechte Strich trennt die beiden Werte, damit man ihn nicht mit dem Dezimalkomma verwechselt, wie in P(12|6,4).</p>
+      <p>Hängen zwei Größen zusammen, zum Beispiel Uhrzeit und Temperatur, wird jedes Wertepaar der Tabelle zu einem Punkt. So zeichnest du den Graphen:</p>
+      <ol><li>Koordinatensystem zeichnen, Achsen beschriften, Einteilung wählen;</li><li>jedes Wertepaar als Punkt P(<var>x</var>|<var>y</var>) eintragen;</li><li>die Punkte zu einer Linie verbinden. Dann kannst du Zwischenwerte ungefähr ablesen.</li></ol>
+    </div>
+  </div>
+  <div class="figrow">
+    <figure>
+      <div class="fig" data-g="t1" data-alt="Temperatura em Karlsruhe / Temperatur in Karlsruhe"></div>
+      <figcaption class="st"><span class="pt">Temperatura em Karlsruhe ao longo de um dia (dados do manual, p. 60); <var>x</var> é a hora. O ponto P(12|6,4) diz que às 12 h estavam 6,4 °C. Às 9h30 o gráfico dá cerca de 2 °C.</span><span class="de" lang="de">Temperatur in Karlsruhe im Lauf eines Tages (Daten aus dem Buch, S. 60); <var>x</var> ist die Uhrzeit. P(12|6,4) bedeutet: Um 12 Uhr waren es 6,4 °C. Um 9:30 Uhr liest man etwa 2 °C ab.</span></figcaption>
+    </figure>
+    <div class="box">
+      <h4><span class="t"><span class="pt">Para reter</span><span class="de">Merke</span></span></h4>
+      <div class="pt"><ul>
+        <li>Um gráfico mostra como duas grandezas <var>x</var> e <var>y</var> se relacionam.</li>
+        <li>Cada par de valores da tabela é um ponto P(<var>x</var>|<var>y</var>).</li>
+        <li>Ler um valor: a partir do <var>x</var>, sobe a direito até ao gráfico e segue na horizontal até ao eixo dos <var>y</var>.</li>
+      </ul></div>
+      <div class="de" lang="de"><ul>
+        <li>Ein Graph zeigt, wie zwei Größen <var>x</var> und <var>y</var> zusammenhängen.</li>
+        <li>Jedes Wertepaar der Tabelle ist ein Punkt P(<var>x</var>|<var>y</var>).</li>
+        <li>Ablesen: vom <var>x</var>-Wert senkrecht bis zum Graphen, dann waagerecht bis zur <var>y</var>-Achse.</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="s2" class="th"><div class="w">
+  <h2><span class="pt">2 Funções</span><span class="de" lang="de">2 Funktionen</span></h2>
+  <p class="pg"><span class="t"><span class="pt">Manual, pp. 64–66</span><span class="de">Buch, S. 64–66</span></span></p>
+  <div class="bi">
+    <div class="pt">
+      <p>Uma <b>função</b> é uma correspondência em que <b>a cada valor de <var>x</var> corresponde um e um só valor de <var>y</var></b>. Nas aulas em Portugal também se diz: a cada objeto corresponde uma única imagem.</p>
+      <p><b>Teste da reta vertical:</b> imagina uma régua na vertical a deslizar sobre o gráfico. Se em todas as posições tocar o gráfico no máximo uma vez, é uma função. Se nalgum sítio tocar duas ou mais vezes, não é.</p>
+      <p>Muitas funções são dadas por uma <b>regra</b> (no manual, <i lang="de">Vorschrift</i>). «O <var>y</var> é o dobro do <var>x</var> menos 1» escreve-se <span class="nw"><var>y</var> = 2<var>x</var> − 1</span>. Com a regra fazes a tabela: para <var>x</var> = 3, <span class="nw"><var>y</var> = 2·3 − 1 = 5</span>.</p>
+      <p><b>Teste do ponto</b> (<i lang="de">Punktprobe</i>): para saber se P(3|5) está no gráfico, substitui o <var>x</var> do ponto na regra. Dá 5, que é o <var>y</var> do ponto, por isso P está no gráfico. Para Q(−1|−2): <span class="nw">2·(−1) − 1 = −3 ≠ −2</span>, por isso Q não está.</p>
+    </div>
+    <div class="de" lang="de">
+      <p>Eine <b>Funktion</b> ist eine Zuordnung, bei der <b>jedem <var>x</var>-Wert genau ein <var>y</var>-Wert</b> zugeordnet wird.</p>
+      <p><b>Test mit der senkrechten Linie:</b> Stell dir ein senkrechtes Lineal vor, das über den Graphen gleitet. Trifft es den Graphen überall höchstens einmal, gehört er zu einer Funktion. Trifft es ihn irgendwo zweimal oder öfter, nicht.</p>
+      <p>Oft ist eine Funktion durch eine <b>Vorschrift</b> gegeben. „Der <var>y</var>-Wert ist das Doppelte des <var>x</var>-Wertes minus 1“ schreibt man kurz <span class="nw"><var>y</var> = 2<var>x</var> − 1</span>. Mit der Vorschrift erstellst du die Wertetabelle: Für <var>x</var> = 3 ist <span class="nw"><var>y</var> = 2·3 − 1 = 5</span>.</p>
+      <p><b>Punktprobe:</b> Liegt P(3|5) auf dem Graphen? Setze den <var>x</var>-Wert von P in die Vorschrift ein. Es kommt 5 heraus, der <var>y</var>-Wert von P, also liegt P auf dem Graphen. Für Q(−1|−2) gilt <span class="nw">2·(−1) − 1 = −3 ≠ −2</span>, also liegt Q nicht darauf.</p>
+    </div>
+  </div>
+  <div class="figrow">
+    <div class="minis n2">
+      <figure><div class="fig" data-g="t2a" data-alt="Função / Funktion"></div><figcaption class="st"><span class="pt">Função: a régua vertical toca uma só vez.</span><span class="de" lang="de">Funktion: Das Lineal trifft einmal.</span></figcaption></figure>
+      <figure><div class="fig" data-g="t2b" data-alt="Não é função / Keine Funktion"></div><figcaption class="st"><span class="pt">Não é função: em <var>x</var> = 2 há dois valores de <var>y</var>.</span><span class="de" lang="de">Keine Funktion: Zu <var>x</var> = 2 gehören zwei <var>y</var>-Werte.</span></figcaption></figure>
+    </div>
+    <div class="box">
+      <h4><span class="t"><span class="pt">Para reter</span><span class="de">Merke</span></span></h4>
+      <div class="pt"><ul>
+        <li>Função: cada <var>x</var> tem exatamente um <var>y</var>.</li>
+        <li>Vários <var>x</var> podem ter o mesmo <var>y</var> (um troço horizontal é permitido). O que não pode acontecer é um <var>x</var> ter dois <var>y</var>.</li>
+        <li>Teste do ponto: substitui o <var>x</var> e compara o resultado com o <var>y</var>.</li>
+      </ul><p class="at"><b>Atenção:</b> menos vezes menos dá mais, por exemplo −3·(−2) = +6.</p></div>
+      <div class="de" lang="de"><ul>
+        <li>Funktion: Jeder <var>x</var>-Wert hat genau einen <var>y</var>-Wert.</li>
+        <li>Mehrere <var>x</var>-Werte dürfen denselben <var>y</var>-Wert haben (waagerechte Stücke sind erlaubt). Ein <var>x</var>-Wert mit zwei <var>y</var>-Werten ist nicht erlaubt.</li>
+        <li>Punktprobe: <var>x</var> einsetzen und das Ergebnis mit <var>y</var> vergleichen.</li>
+      </ul><p class="at"><b>Achtung:</b> Minus mal minus ergibt plus, zum Beispiel −3·(−2) = +6.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="s3" class="th"><div class="w">
+  <h2><span class="pt">3 Retas que passam na origem: <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var></span></span><span class="de" lang="de">3 Ursprungsgeraden: <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var></span></span></h2>
+  <p class="pg"><span class="t"><span class="pt">Manual, pp. 67–70</span><span class="de">Buch, S. 67–70</span></span></p>
+  <div class="bi">
+    <div class="pt">
+      <p>O gráfico de <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var></span> é uma <b>reta que passa na origem</b> O(0|0). O número <var class="mv">m</var> é o <b class="mv">declive</b> (<i lang="de">Steigung</i>): diz quanto muda o <var>y</var> quando o <var>x</var> aumenta 1.</p>
+      <ul>
+        <li><var class="mv">m</var> = 1,5: 1 para a direita, 1,5 para cima.</li>
+        <li><var class="mv">m</var> negativo, por exemplo −2: 1 para a direita, 2 para baixo. A reta desce.</li>
+        <li>Quanto maior o número sem o sinal, mais inclinada é a reta.</li>
+      </ul>
+      <p>O <b>triângulo do declive</b> (<i lang="de">Steigungsdreieck</i>) mostra isto no gráfico. Se <var class="mv">m</var> for uma fração, como <span class="fr"><span>2</span><span>3</span></span>, anda o <b>denominador para a direita</b> e o <b>numerador para cima</b>: 3 para a direita, 2 para cima.</p>
+      <p><b>Ler <var class="mv">m</var> num gráfico:</b> procura um ponto da reta exatamente num cruzamento da quadrícula, por exemplo (4|3). Então <span class="nw"><var class="mv">m</var> = 3 : 4 = <span class="fr"><span>3</span><span>4</span></span></span>.</p>
+    </div>
+    <div class="de" lang="de">
+      <p>Der Graph von <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var></span> ist eine <b>Gerade durch den Ursprung</b> O(0|0). Die Zahl <var class="mv">m</var> heißt <b class="mv">Steigung</b>. Sie gibt an, um wie viel sich der <var>y</var>-Wert ändert, wenn der <var>x</var>-Wert um 1 größer wird.</p>
+      <ul>
+        <li><var class="mv">m</var> = 1,5: 1 nach rechts, 1,5 nach oben.</li>
+        <li>Negatives <var class="mv">m</var>, zum Beispiel −2: 1 nach rechts, 2 nach unten. Die Gerade fällt.</li>
+        <li>Je größer die Zahl ohne Vorzeichen, desto steiler die Gerade.</li>
+      </ul>
+      <p>Das <b>Steigungsdreieck</b> zeigt das am Graphen. Ist <var class="mv">m</var> ein Bruch wie <span class="fr"><span>2</span><span>3</span></span>, gehst du <b>den Nenner nach rechts</b> und <b>den Zähler nach oben</b>: 3 nach rechts, 2 nach oben.</p>
+      <p><b><var class="mv">m</var> ablesen:</b> Suche einen Punkt der Geraden, der genau auf einem Gitterpunkt liegt, zum Beispiel (4|3). Dann ist <span class="nw"><var class="mv">m</var> = 3 : 4 = <span class="fr"><span>3</span><span>4</span></span></span>.</p>
+    </div>
+  </div>
+  <div class="figrow">
+    <figure>
+      <div class="fig" data-g="t3" data-alt="Retas g, h, k / Geraden g, h, k"></div>
+      <figcaption class="st"><span class="pt">g: <var>y</var> = 1,5<var>x</var>, h: <var>y</var> = −2<var>x</var>, k: <var>y</var> = <span class="fr"><span>2</span><span>3</span></span><var>x</var>. Cada triângulo vermelho mostra o declive.</span><span class="de" lang="de">g: <var>y</var> = 1,5<var>x</var>, h: <var>y</var> = −2<var>x</var>, k: <var>y</var> = <span class="fr"><span>2</span><span>3</span></span><var>x</var>. Jedes rote Dreieck zeigt die Steigung.</span></figcaption>
+    </figure>
+    <div class="box">
+      <h4><span class="t"><span class="pt">Para reter</span><span class="de">Merke</span></span></h4>
+      <div class="pt"><ul>
+        <li><var>y</var> = <var class="mv">m</var>·<var>x</var> é uma reta que passa na origem.</li>
+        <li><var class="mv">m</var> &gt; 0: a reta sobe. <var class="mv">m</var> &lt; 0: a reta desce.</li>
+        <li>Triângulo do declive: 1 para a direita, <var class="mv">m</var> para cima.</li>
+        <li>Fração: denominador para a direita, numerador para cima.</li>
+      </ul><p class="at"><b>Atenção:</b> pontos como (1|0,67) não se desenham com rigor. Usa pontos com números inteiros, como (3|2).</p></div>
+      <div class="de" lang="de"><ul>
+        <li><var>y</var> = <var class="mv">m</var>·<var>x</var> ist eine Gerade durch den Ursprung.</li>
+        <li><var class="mv">m</var> &gt; 0: Die Gerade steigt. <var class="mv">m</var> &lt; 0: Die Gerade fällt.</li>
+        <li>Steigungsdreieck: 1 nach rechts, <var class="mv">m</var> nach oben.</li>
+        <li>Bruch: Nenner nach rechts, Zähler nach oben.</li>
+      </ul><p class="at"><b>Achtung:</b> Punkte wie (1|0,67) kann man nicht genau einzeichnen. Nimm Punkte mit ganzen Zahlen, wie (3|2).</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="s4" class="th"><div class="w">
+  <h2><span class="pt">4 Funções lineares: <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var> + <var class="cv">c</var></span></span><span class="de" lang="de">4 Lineare Funktionen: <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var> + <var class="cv">c</var></span></span></h2>
+  <p class="pg"><span class="t"><span class="pt">Manual, pp. 71–74</span><span class="de">Buch, S. 71–74</span></span></p>
+  <div class="bi">
+    <div class="pt">
+      <p>Uma <b>função linear</b> (no manual, <i lang="de">lineare Funktion</i>) tem a regra <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var> + <var class="cv">c</var></span>. O gráfico é uma reta com declive <var class="mv">m</var> que corta o eixo dos <var>y</var> no ponto P(0|<var class="cv">c</var>). O número <var class="cv">c</var> chama-se <b class="cv">ordenada na origem</b> (<i lang="de">y-Achsenabschnitt</i>).</p>
+      <p><b>Cuidado com os nomes:</b> em Portugal escreve-se <span class="nw"><var>y</var> = <var>ax</var> + <var>b</var></span> e chama-se <b>função afim</b>; lá, «função linear» é só o caso <span class="nw"><var>y</var> = <var>ax</var></span>.</p>
+      <p>Somar <var class="cv">c</var> <b>desloca</b> a reta <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var></span> <var class="cv">c</var> unidades para cima (para baixo, se <var class="cv">c</var> for negativo). A inclinação não muda: <b>retas com o mesmo <var class="mv">m</var> são paralelas</b>.</p>
+      <p><b>Desenhar</b> <span class="nw"><var>y</var> = <span class="fr"><span>1</span><span>2</span></span><var>x</var> − 1</span>: 1) marca P(0|−1) no eixo dos <var>y</var>; 2) a partir de P anda 2 para a direita e 1 para cima, até Q(2|0); 3) traça a reta que passa em P e Q.</p>
+      <p><b>Ler a equação:</b> <var class="cv">c</var> é o sítio onde a reta corta o eixo dos <var>y</var>; <var class="mv">m</var> lê-se com um triângulo do declive. Casos especiais: <var class="cv">c</var> = 0 dá uma reta pela origem; <var class="mv">m</var> = 0 dá uma reta horizontal, <span class="nw"><var>y</var> = <var class="cv">c</var></span>.</p>
+    </div>
+    <div class="de" lang="de">
+      <p>Eine <b>lineare Funktion</b> hat die Vorschrift <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var> + <var class="cv">c</var></span>. Ihr Graph ist eine Gerade mit der Steigung <var class="mv">m</var>, die die <var>y</var>-Achse im Punkt P(0|<var class="cv">c</var>) schneidet. Die Zahl <var class="cv">c</var> heißt <b class="cv"><var>y</var>-Achsenabschnitt</b>.</p>
+      <p><b>Vorsicht bei den Namen:</b> In Portugal schreibt man <span class="nw"><var>y</var> = <var>ax</var> + <var>b</var></span> und nennt das „função afim“; „função linear“ ist dort nur der Fall <span class="nw"><var>y</var> = <var>ax</var></span>.</p>
+      <p>Durch + <var class="cv">c</var> wird die Gerade <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var></span> um <var class="cv">c</var> nach oben <b>verschoben</b> (bei negativem <var class="cv">c</var> nach unten). Die Steigung bleibt gleich: <b>Geraden mit gleichem <var class="mv">m</var> sind parallel</b>.</p>
+      <p><b>Zeichnen</b> von <span class="nw"><var>y</var> = <span class="fr"><span>1</span><span>2</span></span><var>x</var> − 1</span>: 1) P(0|−1) auf der <var>y</var>-Achse markieren; 2) von P aus 2 nach rechts und 1 nach oben, bis Q(2|0); 3) die Gerade durch P und Q zeichnen.</p>
+      <p><b>Gleichung ablesen:</b> <var class="cv">c</var> ist die Stelle, an der die Gerade die <var>y</var>-Achse schneidet; <var class="mv">m</var> liest du mit einem Steigungsdreieck ab. Sonderfälle: <var class="cv">c</var> = 0 ergibt eine Ursprungsgerade, <var class="mv">m</var> = 0 eine waagerechte Gerade <span class="nw"><var>y</var> = <var class="cv">c</var></span>.</p>
+    </div>
+  </div>
+  <div class="figrow">
+    <div class="minis n2">
+      <figure><div class="fig" data-g="t4a" data-alt="y = 2x e y = 2x + 3"></div><figcaption class="st"><span class="pt">g: <var>y</var> = 2<var>x</var> e h: <var>y</var> = 2<var>x</var> + 3. O +3 sobe a reta 3 unidades; ficam paralelas.</span><span class="de" lang="de">g: <var>y</var> = 2<var>x</var> und h: <var>y</var> = 2<var>x</var> + 3. Das +3 schiebt die Gerade um 3 nach oben; sie bleiben parallel.</span></figcaption></figure>
+      <figure><div class="fig" data-g="t4b" data-alt="y = 0,5x − 1"></div><figcaption class="st"><span class="pt">Desenhar <var>y</var> = <span class="fr"><span>1</span><span>2</span></span><var>x</var> − 1: começa em P, depois 2 para a direita e 1 para cima.</span><span class="de" lang="de"><var>y</var> = <span class="fr"><span>1</span><span>2</span></span><var>x</var> − 1 zeichnen: bei P beginnen, dann 2 nach rechts und 1 nach oben.</span></figcaption></figure>
+    </div>
+    <div class="box">
+      <h4><span class="t"><span class="pt">Para reter</span><span class="de">Merke</span></span></h4>
+      <div class="pt"><ul>
+        <li><span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var> + <var class="cv">c</var></span>: reta com declive <var class="mv">m</var>.</li>
+        <li><var class="cv">c</var>: onde corta o eixo dos <var>y</var>, no ponto (0|<var class="cv">c</var>).</li>
+        <li>Desenhar: primeiro <var class="cv">c</var>, depois o triângulo do declive.</li>
+        <li>Mesmo <var class="mv">m</var>: retas paralelas.</li>
+      </ul><p class="at"><b>Atenção:</b> em <span class="nw"><var>y</var> = −<var>x</var> + 4</span> o declive é −1; em <span class="nw"><var>y</var> = 4</span> o declive é 0.</p></div>
+      <div class="de" lang="de"><ul>
+        <li><span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var> + <var class="cv">c</var></span>: Gerade mit der Steigung <var class="mv">m</var>.</li>
+        <li><var class="cv">c</var>: Schnittpunkt mit der <var>y</var>-Achse, (0|<var class="cv">c</var>).</li>
+        <li>Zeichnen: erst <var class="cv">c</var>, dann das Steigungsdreieck.</li>
+        <li>Gleiches <var class="mv">m</var>: parallele Geraden.</li>
+      </ul><p class="at"><b>Achtung:</b> Bei <span class="nw"><var>y</var> = −<var>x</var> + 4</span> ist die Steigung −1, bei <span class="nw"><var>y</var> = 4</span> ist sie 0.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="s5" class="th"><div class="w">
+  <h2><span class="pt">5 Proporcionalidade direta e inversa</span><span class="de" lang="de">5 Proportionalität und Antiproportionalität</span></h2>
+  <p class="pg"><span class="t"><span class="pt">Manual, pp. 75–78</span><span class="de">Buch, S. 75–78</span></span></p>
+  <div class="bi">
+    <div class="pt">
+      <p>Duas grandezas são <b>diretamente proporcionais</b> (<i lang="de">proportional</i>) quando ao dobro, triplo, … de <var>x</var> corresponde o dobro, triplo, … de <var>y</var>. Reconheces isso de três maneiras:</p>
+      <ul>
+        <li><b>na tabela:</b> <var>y</var> : <var>x</var> dá sempre o mesmo número (é o <var class="mv">m</var>), e a <var>x</var> = 0 corresponde <var>y</var> = 0;</li>
+        <li><b>na regra:</b> tem a forma <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var></span>, sem «+ <var class="cv">c</var>»;</li>
+        <li><b>no gráfico:</b> é uma reta que passa na origem.</li>
+      </ul>
+      <p>Exemplo: 1 kg de bananas custa 1,50 €, logo <span class="nw"><var>y</var> = 1,5<var>x</var></span>: 2 kg custam 3 € e 4 kg custam 6 €. Já <span class="nw"><var>y</var> = 1,5<var>x</var> + 1</span> não é proporcional: 2 dá 4, mas 4 dá 7, e 7 não é o dobro de 4.</p>
+      <p><b>Proporcionalidade inversa</b> (<i lang="de">antiproportional</i>): ao dobro de <var>x</var> corresponde metade de <var>y</var>. O produto <span class="nw"><var>x</var>·<var>y</var></span> é sempre o mesmo número <var>k</var>, e <span class="nw"><var>y</var> = <var>k</var> : <var>x</var></span>. O gráfico é uma curva (hipérbole), não uma reta. Exemplo: retângulos com 24 cm² de área, <span class="nw"><var>x</var>·<var>y</var> = 24</span>: 2 e 12, 3 e 8, 4 e 6.</p>
+    </div>
+    <div class="de" lang="de">
+      <p>Zwei Größen sind <b>proportional</b>, wenn dem Doppelten, Dreifachen, … von <var>x</var> das Doppelte, Dreifache, … von <var>y</var> entspricht. Das erkennst du auf drei Arten:</p>
+      <ul>
+        <li><b>an der Tabelle:</b> <var>y</var> : <var>x</var> ergibt immer dieselbe Zahl (das ist <var class="mv">m</var>), und zu <var>x</var> = 0 gehört <var>y</var> = 0;</li>
+        <li><b>an der Vorschrift:</b> Sie hat die Form <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var></span>, ohne „+ <var class="cv">c</var>“;</li>
+        <li><b>am Graphen:</b> Er ist eine Gerade durch den Ursprung.</li>
+      </ul>
+      <p>Beispiel: 1 kg Bananen kostet 1,50 €, also <span class="nw"><var>y</var> = 1,5<var>x</var></span>: 2 kg kosten 3 €, 4 kg kosten 6 €. Dagegen ist <span class="nw"><var>y</var> = 1,5<var>x</var> + 1</span> nicht proportional: Zu 2 gehört 4, zu 4 aber 7, und 7 ist nicht das Doppelte von 4.</p>
+      <p><b>Antiproportional:</b> Dem Doppelten von <var>x</var> entspricht die Hälfte von <var>y</var>. Das Produkt <span class="nw"><var>x</var>·<var>y</var></span> ist immer dieselbe Zahl <var>k</var>, und <span class="nw"><var>y</var> = <var>k</var> : <var>x</var></span>. Der Graph ist eine Kurve (Hyperbel), keine Gerade. Beispiel: Rechtecke mit 24 cm² Flächeninhalt, <span class="nw"><var>x</var>·<var>y</var> = 24</span>: 2 und 12, 3 und 8, 4 und 6.</p>
+    </div>
+  </div>
+  <div class="figrow">
+    <div class="minis n2">
+      <figure><div class="fig" data-g="t5a" data-alt="y = 1,5x e y = 1,5x + 1"></div><figcaption class="st"><span class="pt">g: <var>y</var> = 1,5<var>x</var> é proporcional (2 → 3, 4 → 6). h: <var>y</var> = 1,5<var>x</var> + 1 não é (2 → 4, 4 → 7).</span><span class="de" lang="de">g: <var>y</var> = 1,5<var>x</var> ist proportional (2 → 3, 4 → 6). h: <var>y</var> = 1,5<var>x</var> + 1 nicht (2 → 4, 4 → 7).</span></figcaption></figure>
+      <figure><div class="fig" data-g="t5b" data-alt="y = 24 : x"></div><figcaption class="st"><span class="pt"><var>y</var> = 24 : <var>x</var>: todos os retângulos têm a mesma área, por exemplo 3 × 8 = 24.</span><span class="de" lang="de"><var>y</var> = 24 : <var>x</var>: Alle Rechtecke haben denselben Flächeninhalt, zum Beispiel 3 · 8 = 24.</span></figcaption></figure>
+    </div>
+    <div class="box">
+      <h4><span class="t"><span class="pt">Para reter</span><span class="de">Merke</span></span></h4>
+      <div class="pt"><ul>
+        <li>Proporcional: <var>y</var> : <var>x</var> constante; reta pela origem.</li>
+        <li>Inversamente proporcional: <var>x</var>·<var>y</var> constante; hipérbole.</li>
+        <li>Para verificar uma tabela, faz as divisões (ou os produtos) para <b>todas</b> as colunas.</li>
+      </ul><p class="at"><b>Atenção:</b> uma tabela em que o <var>y</var> sobe sempre o mesmo pode não ser proporcional. Vê se <var>x</var> = 0 dá <var>y</var> = 0.</p></div>
+      <div class="de" lang="de"><ul>
+        <li>Proportional: <var>y</var> : <var>x</var> konstant; Gerade durch den Ursprung.</li>
+        <li>Antiproportional: <var>x</var>·<var>y</var> konstant; Hyperbel.</li>
+        <li>Um eine Tabelle zu prüfen, rechne die Quotienten (oder Produkte) für <b>alle</b> Spalten aus.</li>
+      </ul><p class="at"><b>Achtung:</b> Wenn <var>y</var> immer um denselben Wert wächst, ist das noch nicht proportional. Prüfe, ob zu <var>x</var> = 0 auch <var>y</var> = 0 gehört.</p></div>
+    </div>
+  </div>
+  <table class="sum stack">
+    <thead><tr><th></th><th><span class="t"><span class="pt">Proporcional</span><span class="de">Proportional</span></span></th><th><span class="t"><span class="pt">Linear (afim)</span><span class="de">Linear</span></span></th><th><span class="t"><span class="pt">Inversamente proporcional</span><span class="de">Antiproportional</span></span></th></tr></thead>
+    <tbody>
+      <tr><th><span class="t"><span class="pt">Regra</span><span class="de">Vorschrift</span></span></th><td data-l="y = m·x"><span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var></span></td><td data-l="y = m·x + c"><span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var> + <var class="cv">c</var></span></td><td data-l="y = k : x"><span class="nw"><var>y</var> = <var>k</var> : <var>x</var></span></td></tr>
+      <tr><th><span class="t"><span class="pt">Gráfico</span><span class="de">Graph</span></span></th><td data-l="y = m·x"><span class="pt">reta pela origem</span><span class="de" lang="de">Gerade durch den Ursprung</span></td><td data-l="y = m·x + c"><span class="pt">reta que corta o eixo dos <var>y</var> em <var class="cv">c</var></span><span class="de" lang="de">Gerade, schneidet die <var>y</var>-Achse bei <var class="cv">c</var></span></td><td data-l="y = k : x"><span class="pt">curva (hipérbole)</span><span class="de" lang="de">Kurve (Hyperbel)</span></td></tr>
+      <tr><th><span class="t"><span class="pt">Tabela</span><span class="de">Tabelle</span></span></th><td data-l="y = m·x"><span class="pt"><var>y</var> : <var>x</var> sempre igual</span><span class="de" lang="de"><var>y</var> : <var>x</var> immer gleich</span></td><td data-l="y = m·x + c"><span class="pt"><var>x</var> + 1 dá sempre <var>y</var> + <var class="mv">m</var></span><span class="de" lang="de"><var>x</var> + 1 ergibt immer <var>y</var> + <var class="mv">m</var></span></td><td data-l="y = k : x"><span class="pt"><var>x</var>·<var>y</var> sempre igual</span><span class="de" lang="de"><var>x</var>·<var>y</var> immer gleich</span></td></tr>
+      <tr><th><span class="t"><span class="pt">Exemplo</span><span class="de">Beispiel</span></span></th><td data-l="y = m·x"><span class="pt">preço por kg</span><span class="de" lang="de">Preis pro kg</span></td><td data-l="y = m·x + c"><span class="pt">táxi: preço base + preço por km</span><span class="de" lang="de">Taxi: Grundpreis + Preis pro km</span></td><td data-l="y = k : x"><span class="pt">aquário com volume fixo</span><span class="de" lang="de">Aquarium mit festem Volumen</span></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<style>
+.exs{padding-top:44px;padding-bottom:30px;border-top:1.5px solid var(--ink)}
+.lg{color:var(--mut);margin:10px 0 0;max-width:72ch}
+.grp{margin:34px 0 0;padding:10px 0 0;font-size:15px;color:var(--mut);font-weight:700;border-top:1px solid var(--rule)}
+.ex{padding:24px 0 30px;border-top:1px solid var(--rule)}
+.grp+.ex{border-top:0;padding-top:10px}
+.exh{display:grid;grid-template-columns:2.2em minmax(0,auto) minmax(0,1fr);gap:2px 14px;align-items:baseline;margin-bottom:14px}
+.exh .lv{justify-self:start}
+.exn{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.lv{font-size:22px;line-height:1}
+.src{grid-column:2/4;color:var(--mut);font-size:15px}
+.ex .fig{max-width:560px}
+.ex .minis .fig{max-width:none}
+.ex .minis{margin:6px 0 4px}
+.ab{list-style:none;counter-reset:i;padding-left:2em;margin:.3em 0 .7em}
+.ab>li{counter-increment:i;position:relative;margin:.3em 0}
+.ab>li::before{content:counter(i,lower-alpha) ")";position:absolute;left:-2em;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tg{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:16px;font-weight:600}
+.tg::after{content:"+";display:inline-block;margin-left:10px;font-weight:400}
+.tg[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.tg[aria-expanded=true]::after{content:"−"}
+.tg:hover{background:var(--pane)}
+.tg[aria-expanded=true]:hover{background:var(--ink)}
+.pane{--halo:var(--pane);margin-top:12px;padding:16px 20px 8px;background:var(--pane);border:1px solid var(--rule)}
+.pane h4{margin-bottom:10px}
+.pane .vt th{background:var(--bg)}
+.calc{list-style:none;padding:0;margin:.4em 0 .8em;font-variant-numeric:tabular-nums}
+.calc li{margin:.25em 0}
+.yes{font-weight:700}
+footer{padding-top:30px;padding-bottom:50px;color:var(--mut);font-size:15px;border-top:1px solid var(--rule)}
+</style>
+
+<section id="ex" class="w exs">
+  <h2><span class="pt">Exercícios</span><span class="de" lang="de">Aufgaben</span></h2>
+  <p class="lg st"><span class="pt">Resolve no caderno e só depois abre a solução. Os símbolos são os do manual: ○ base, ◐ médio, ● mais difícil.</span><span class="de" lang="de">Löse im Heft und klappe erst danach die Lösung auf. Die Zeichen sind wie im Buch: ○ Basis, ◐ mittel, ● schwieriger.</span></p>
+
+  <h3 class="grp"><span class="t"><span class="pt">1 Gráficos</span><span class="de">1 Graphen</span></span></h3>
+
+  <article class="ex" id="e1">
+    <div class="exh"><span class="exn">1</span><h3><span class="pt">Ler valores num gráfico</span><span class="de" lang="de">Werte am Graphen ablesen</span></h3><span class="lv" title="base / Basis">○</span><span class="src"><span class="t"><span class="pt">Manual p. 61, n.º 1 (adaptado)</span><span class="de">Buch S. 61, Nr. 1 (abgewandelt)</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>O gráfico pertence a uma função.</p><ol class="ab"><li>Copia a tabela para o caderno e completa-a com os valores de <var>y</var> que lês no gráfico.</li><li>Para que valores de <var>x</var> é <var>y</var> = 3?</li><li>Para que valores de <var>x</var> é <var>y</var> = 0?</li><li>Indica as coordenadas do ponto mais alto do gráfico.</li></ol></div>
+      <div class="de" lang="de"><p>Der Graph gehört zu einer Funktion.</p><ol class="ab"><li>Übertrage die Wertetabelle in dein Heft und ergänze die <var>y</var>-Werte, die du am Graphen abliest.</li><li>Bei welchen <var>x</var>-Werten ist <var>y</var> = 3?</li><li>Bei welchen <var>x</var>-Werten ist <var>y</var> = 0?</li><li>Gib die Koordinaten des höchsten Punktes an.</li></ol></div>
+    </div>
+    <div class="sc"><table class="vt"><tr><th><var>x</var></th><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th><var>y</var></th><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td></tr></table></div>
+    <div class="fig" data-g="e1q" data-alt="Gráfico do exercício 1 / Graph zu Aufgabe 1"></div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e1s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e1x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e1s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <div class="sc"><table class="vt"><tr><th><var>x</var></th><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th><var>y</var></th><td>0</td><td>3</td><td>4</td><td>3</td><td>0</td></tr></table></div>
+      <div class="bi">
+        <div class="pt"><ol class="ab" style="counter-reset:i 1"><li><var>x</var> = 0 e <var>x</var> = 2</li><li><var>x</var> = −1 e <var>x</var> = 3</li><li>(1|4)</li></ol></div>
+        <div class="de" lang="de"><ol class="ab" style="counter-reset:i 1"><li><var>x</var> = 0 und <var>x</var> = 2</li><li><var>x</var> = −1 und <var>x</var> = 3</li><li>(1|4)</li></ol></div>
+      </div>
+    </div>
+    <div class="pane" id="e1x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p><b>Ler <var>y</var> a partir de <var>x</var>:</b> parte do valor de <var>x</var> no eixo horizontal, sobe (ou desce) a direito até tocar no gráfico e segue na horizontal até ao eixo dos <var>y</var>. No desenho, <var>x</var> = 2 leva a <var>y</var> = 3.</p><p><b>O caminho inverso (b e c):</b> parte do valor de <var>y</var>, segue na horizontal e vê onde tocas no gráfico. Pode haver mais do que um ponto! A linha <var>y</var> = 3 toca o gráfico em <var>x</var> = 0 e em <var>x</var> = 2.</p><p><var>y</var> = 0 quer dizer «em cima do eixo dos <var>x</var>»: são os pontos onde o gráfico corta esse eixo, <var>x</var> = −1 e <var>x</var> = 3.</p><p>O ponto mais alto é o topo da curva: <var>x</var> = 1 e <var>y</var> = 4, ou seja (1|4).</p></div>
+        <div class="de" lang="de"><p><b><var>y</var> zu einem <var>x</var> ablesen:</b> Gehe vom <var>x</var>-Wert auf der <var>x</var>-Achse senkrecht nach oben (oder unten), bis du den Graphen triffst, und dann waagerecht zur <var>y</var>-Achse. In der Zeichnung gehört zu <var>x</var> = 2 der Wert <var>y</var> = 3.</p><p><b>Umgekehrt (b und c):</b> Gehe vom <var>y</var>-Wert waagerecht und schau, wo du den Graphen triffst. Es können mehrere Punkte sein! Die Linie <var>y</var> = 3 trifft den Graphen bei <var>x</var> = 0 und bei <var>x</var> = 2.</p><p><var>y</var> = 0 heißt „auf der <var>x</var>-Achse“: Das sind die Stellen, an denen der Graph die <var>x</var>-Achse schneidet, also <var>x</var> = −1 und <var>x</var> = 3.</p><p>Der höchste Punkt ist die Spitze der Kurve: <var>x</var> = 1 und <var>y</var> = 4, also (1|4).</p></div>
+      </div>
+      <div class="fig" data-g="e1x" data-alt="Leitura no gráfico / Ablesen am Graphen"></div>
+    </div>
+  </article>
+
+  <article class="ex" id="e2">
+    <div class="exh"><span class="exn">2</span><h3><span class="pt">Neve no Feldberg</span><span class="de" lang="de">Schneehöhe am Feldberg</span></h3><span class="lv" title="médio / mittel">◐</span><span class="src"><span class="t"><span class="pt">Manual p. 62, n.º 6</span><span class="de">Buch S. 62, Nr. 6</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>No Feldberg mediu-se a altura da neve a várias horas do mesmo dia.</p></div>
+      <div class="de" lang="de"><p>Auf dem Feldberg wurde an einem Tag zu verschiedenen Uhrzeiten die Schneehöhe gemessen.</p></div>
+    </div>
+    <div class="sc"><table class="vt"><tr><th><span class="t"><span class="pt">hora</span><span class="de">Uhrzeit</span></span> <var>x</var></th><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr><tr><th><span class="t"><span class="pt">altura</span><span class="de">Schneehöhe</span></span> <var>y</var> (cm)</th><td>7</td><td>7</td><td>7</td><td>12</td><td>17</td><td>25</td><td>28</td><td>27</td><td>22</td></tr></table></div>
+    <div class="bi">
+      <div class="pt"><ol class="ab"><li>Marca os pares de valores num referencial e une os pontos.</li><li>Que altura tinha a neve, aproximadamente, às 12h30?</li><li>A que horas tinha a neve cerca de 20 cm?</li><li>Em que período terá nevado? Como se vê isso no gráfico?</li><li>Quando nevou com mais força? Como se vê isso no gráfico?</li></ol></div>
+      <div class="de" lang="de"><ol class="ab"><li>Trage die Wertepaare in ein Koordinatensystem ein und verbinde die Punkte.</li><li>Wie hoch lag der Schnee ungefähr um 12:30 Uhr?</li><li>Um wie viel Uhr war der Schnee etwa 20 cm hoch?</li><li>In welchem Zeitraum hat es vermutlich geschneit? Woran sieht man das am Graphen?</li><li>Wann hat es am stärksten geschneit? Woran sieht man das?</li></ol></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e2s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e2x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e2s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <div class="fig" data-g="e2s" data-alt="Altura da neve / Schneehöhe"></div>
+      <div class="bi" style="margin-top:10px">
+        <div class="pt"><ol class="ab"><li>Ver o gráfico.</li><li>Cerca de 14,5 cm.</li><li>Por volta das 13h20.</li><li>Entre as 11h e as 15h, porque é aí que o gráfico sobe.</li><li>Entre as 13h e as 14h: é onde o gráfico é mais inclinado (+8 cm numa hora).</li></ol></div>
+        <div class="de" lang="de"><ol class="ab"><li>Siehe Graph.</li><li>Etwa 14,5 cm.</li><li>Gegen 13:20 Uhr.</li><li>Zwischen 11 und 15 Uhr, denn dort steigt der Graph.</li><li>Zwischen 13 und 14 Uhr: Dort ist der Graph am steilsten (+8 cm in einer Stunde).</li></ol></div>
+      </div>
+    </div>
+    <div class="pane" id="e2x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p><b>b)</b> 12h30 fica a meio caminho entre as 12h (12 cm) e as 13h (17 cm). A meio de 12 e 17 está 14,5.</p><p><b>c)</b> Às 13h havia 17 cm e às 14h havia 25 cm. Até aos 20 cm faltam 3 dos 8 cm dessa hora, ou seja <span class="fr"><span>3</span><span>8</span></span> de hora, cerca de 22 minutos: por volta das 13h20. Ao ler no gráfico estamos a supor que a neve subiu de forma regular entre duas medições.</p><p><b>d)</b> Enquanto neva, a neve fica mais alta e o gráfico sobe: é o que acontece das 11h às 15h. Antes fica parado nos 7 cm e depois desce, porque a neve derrete ou assenta.</p><p><b>e)</b> Quanto mais forte o nevão, mais a altura sobe numa hora e mais inclinado fica o gráfico. A maior subida é das 13h às 14h, de 17 para 25 cm (a vermelho no gráfico).</p></div>
+        <div class="de" lang="de"><p><b>b)</b> 12:30 Uhr liegt genau in der Mitte zwischen 12 Uhr (12 cm) und 13 Uhr (17 cm). Die Mitte von 12 und 17 ist 14,5.</p><p><b>c)</b> Um 13 Uhr lagen 17 cm, um 14 Uhr 25 cm. Bis 20 cm fehlen 3 der 8 cm dieser Stunde, also <span class="fr"><span>3</span><span>8</span></span> Stunde, ungefähr 22 Minuten: gegen 13:20 Uhr. Beim Ablesen nimmt man an, dass der Schnee zwischen zwei Messungen gleichmäßig zugenommen hat.</p><p><b>d)</b> Solange es schneit, wird der Schnee höher und der Graph steigt: von 11 bis 15 Uhr. Vorher bleibt er bei 7 cm, danach fällt er, weil der Schnee schmilzt oder sich setzt.</p><p><b>e)</b> Je stärker es schneit, desto mehr nimmt die Höhe in einer Stunde zu und desto steiler ist der Graph. Am stärksten steigt er von 13 bis 14 Uhr, von 17 auf 25 cm (rot im Graphen).</p></div>
+      </div>
+    </div>
+  </article>
+
+  <h3 class="grp"><span class="t"><span class="pt">2 Funções</span><span class="de">2 Funktionen</span></span></h3>
+
+  <article class="ex" id="e3">
+    <div class="exh"><span class="exn">3</span><h3><span class="pt">Função ou não?</span><span class="de" lang="de">Funktion oder nicht?</span></h3><span class="lv" title="base / Basis">○</span><span class="src"><span class="t"><span class="pt">Manual p. 65, n.º 1 (adaptado)</span><span class="de">Buch S. 65, Nr. 1 (abgewandelt)</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Decide, para cada gráfico, se pertence a uma função. Justifica.</p></div>
+      <div class="de" lang="de"><p>Entscheide bei jedem Graphen, ob er zu einer Funktion gehört. Begründe.</p></div>
+    </div>
+    <div class="minis">
+      <figure><div class="fig" data-g="e3a" data-alt="A"></div><figcaption>A</figcaption></figure>
+      <figure><div class="fig" data-g="e3b" data-alt="B"></div><figcaption>B</figcaption></figure>
+      <figure><div class="fig" data-g="e3c" data-alt="C"></div><figcaption>C</figcaption></figure>
+      <figure><div class="fig" data-g="e3d" data-alt="D"></div><figcaption>D</figcaption></figure>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e3s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e3x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e3s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <p class="st"><span class="pt">A: função. B: não é função. C: função. D: não é função.</span><span class="de" lang="de">A: Funktion. B: keine Funktion. C: Funktion. D: keine Funktion.</span></p>
+    </div>
+    <div class="pane" id="e3x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p>Usa o teste da reta vertical: passa uma régua vertical por todo o gráfico.</p><ul><li><b>A:</b> a régua toca sempre uma só vez. Função.</li><li><b>B:</b> é um círculo. Em <var>x</var> = 2,5 a régua toca duas vezes, em <var>y</var> = 1 e em <var>y</var> = 4. Não é função.</li><li><b>C:</b> sobe, desce e tem um troço horizontal, mas a régua nunca toca duas vezes. Função. Um troço horizontal só quer dizer que vários <var>x</var> têm o mesmo <var>y</var>, e isso é permitido.</li><li><b>D:</b> os degraus têm troços verticais. Em <var>x</var> = 2 a régua encosta a um segmento inteiro, de <var>y</var> = 1 a <var>y</var> = 2,5. Não é função.</li></ul></div>
+        <div class="de" lang="de"><p>Benutze den Test mit der senkrechten Linie: Schiebe ein senkrechtes Lineal über den ganzen Graphen.</p><ul><li><b>A:</b> Das Lineal trifft den Graphen immer nur einmal. Funktion.</li><li><b>B:</b> Das ist ein Kreis. Bei <var>x</var> = 2,5 trifft das Lineal zweimal, bei <var>y</var> = 1 und bei <var>y</var> = 4. Keine Funktion.</li><li><b>C:</b> Der Graph steigt, fällt und hat ein waagerechtes Stück, aber das Lineal trifft nie zweimal. Funktion. Ein waagerechtes Stück bedeutet nur, dass mehrere <var>x</var>-Werte denselben <var>y</var>-Wert haben, und das ist erlaubt.</li><li><b>D:</b> Die Treppe hat senkrechte Stücke. Bei <var>x</var> = 2 liegt das Lineal an einer ganzen Strecke an, von <var>y</var> = 1 bis <var>y</var> = 2,5. Keine Funktion.</li></ul></div>
+      </div>
+      <div class="minis">
+        <figure><div class="fig" data-g="e3ax" data-alt="A"></div><figcaption>A</figcaption></figure>
+        <figure><div class="fig" data-g="e3bx" data-alt="B"></div><figcaption>B</figcaption></figure>
+        <figure><div class="fig" data-g="e3cx" data-alt="C"></div><figcaption>C</figcaption></figure>
+        <figure><div class="fig" data-g="e3dx" data-alt="D"></div><figcaption>D</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e4">
+    <div class="exh"><span class="exn">4</span><h3><span class="pt">É uma função? Situações do dia a dia</span><span class="de" lang="de">Funktion oder nicht? Zuordnungen aus dem Alltag</span></h3><span class="lv" title="médio / mittel">◐</span><span class="src"><span class="t"><span class="pt">Manual p. 66, n.º 10</span><span class="de">Buch S. 66, Nr. 10</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Verifica se a correspondência é uma função, ou seja, se a cada <var>x</var> corresponde um só <var>y</var>. Pensa sempre numa só pessoa.</p><ol class="ab"><li>idade <var>x</var> → altura <var>y</var></li><li>altura <var>x</var> → idade <var>y</var></li><li>tempo <var>x</var> → distância já percorrida de bicicleta <var>y</var></li><li>distância já percorrida de bicicleta <var>x</var> → tempo <var>y</var></li></ol></div>
+      <div class="de" lang="de"><p>Prüfe, ob die Zuordnung eine Funktion ist, ob also jedem <var>x</var> genau ein <var>y</var> zugeordnet wird. Denke immer an eine bestimmte Person.</p><ol class="ab"><li>Lebensalter <var>x</var> → Körpergröße <var>y</var></li><li>Körpergröße <var>x</var> → Lebensalter <var>y</var></li><li>Zeit <var>x</var> → mit dem Rennrad zurückgelegte Strecke <var>y</var></li><li>mit dem Rennrad zurückgelegte Strecke <var>x</var> → Zeit <var>y</var></li></ol></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e4s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e4x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e4s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <p class="st"><span class="pt">a) Sim. b) Não. c) Sim. d) Não, em geral.</span><span class="de" lang="de">a) Ja. b) Nein. c) Ja. d) Nein, im Allgemeinen.</span></p>
+    </div>
+    <div class="pane" id="e4x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><ul><li><b>a)</b> Em cada momento da vida, a pessoa tem uma única altura. Função.</li><li><b>b)</b> Um adulto fica muitos anos com a mesma altura: a 1,70 m correspondem as idades 20, 21, 22, … Um <var>x</var> com muitos <var>y</var>: não é função.</li><li><b>c)</b> Em cada instante, o ciclista já percorreu uma única distância. Função.</li><li><b>d)</b> Se o ciclista parar num semáforo ou fizer uma pausa, a distância fica igual durante vários minutos: a 12 km correspondem muitos tempos. Não é função. Só seria se ele nunca parasse.</li></ul><p>Pergunta-te sempre: «Para este <var>x</var>, consigo dizer <b>um só</b> <var>y</var>?»</p></div>
+        <div class="de" lang="de"><ul><li><b>a)</b> Zu jedem Zeitpunkt im Leben hat die Person genau eine Körpergröße. Funktion.</li><li><b>b)</b> Ein Erwachsener ist viele Jahre gleich groß: Zu 1,70 m gehören die Alter 20, 21, 22, … Ein <var>x</var> mit vielen <var>y</var>: keine Funktion.</li><li><b>c)</b> Zu jedem Zeitpunkt hat der Radfahrer genau eine Strecke zurückgelegt. Funktion.</li><li><b>d)</b> Hält der Radfahrer an einer Ampel oder macht Pause, bleibt die Strecke mehrere Minuten gleich: Zu 12 km gehören viele Zeitpunkte. Keine Funktion. Nur wenn er nie anhielte, wäre es eine.</li></ul><p>Frag dich immer: „Kann ich zu diesem <var>x</var> <b>genau ein</b> <var>y</var> nennen?“</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e5">
+    <div class="exh"><span class="exn">5</span><h3><span class="pt">Encontra o erro</span><span class="de" lang="de">Finde den Fehler</span></h3><span class="lv" title="base / Basis">○</span><span class="src"><span class="t"><span class="pt">Manual p. 65, n.º 3 (adaptado)</span><span class="de">Buch S. 65, Nr. 3 (abgewandelt)</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>O Florian e o Lorenz fizeram tabelas de valores. Em cada tabela há um valor errado. Encontra-o e corrige-o.</p></div>
+      <div class="de" lang="de"><p>Florian und Lorenz haben Wertetabellen erstellt. In jeder Tabelle ist ein Wert falsch. Finde ihn und berechne ihn richtig.</p></div>
+    </div>
+    <p style="margin:8px 0 0"><b>a)</b> Florian, <span class="nw"><var>y</var> = 3<var>x</var> − 7</span></p>
+    <div class="sc"><table class="vt"><tr><th><var>x</var></th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th><var>y</var></th><td>−16</td><td>−13</td><td>−9</td><td>−7</td><td>−4</td><td>−1</td></tr></table></div>
+    <p style="margin:8px 0 0"><b>b)</b> Lorenz, <span class="nw"><var>y</var> = −2<var>x</var> + 3</span></p>
+    <div class="sc"><table class="vt"><tr><th><var>x</var></th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th><var>y</var></th><td>7</td><td>5</td><td>3</td><td>1</td><td>−2</td><td>−3</td></tr></table></div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e5s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e5x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e5s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <p class="st"><span class="pt">a) Para <var>x</var> = −1 o valor certo é <var>y</var> = −10 (e não −9). b) Para <var>x</var> = 2 o valor certo é <var>y</var> = −1 (e não −2).</span><span class="de" lang="de">a) Bei <var>x</var> = −1 ist <var>y</var> = −10 richtig (nicht −9). b) Bei <var>x</var> = 2 ist <var>y</var> = −1 richtig (nicht −2).</span></p>
+    </div>
+    <div class="pane" id="e5x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p><b>Método 1, substituir:</b> calcula cada <var>y</var>. Em a), 3·(−1) − 7 = −3 − 7 = −10. Em b), −2·2 + 3 = −4 + 3 = −1.</p><p><b>Método 2, olhar para os saltos:</b> numa função linear, quando o <var>x</var> aumenta 1, o <var>y</var> muda sempre o mesmo valor, o declive. Em a) os saltos deviam ser todos +3: −16, −13, −10, −7, … O −9 quebra o padrão. Em b) deviam ser todos −2: 7, 5, 3, 1, −1, −3. O −2 quebra o padrão.</p><p>O método 2 só funciona se os <var>x</var> forem de 1 em 1.</p></div>
+        <div class="de" lang="de"><p><b>Weg 1, einsetzen:</b> Berechne jeden <var>y</var>-Wert. Bei a) ist 3·(−1) − 7 = −3 − 7 = −10. Bei b) ist −2·2 + 3 = −4 + 3 = −1.</p><p><b>Weg 2, auf die Sprünge achten:</b> Bei einer linearen Funktion ändert sich <var>y</var> immer um denselben Wert, die Steigung, wenn <var>x</var> um 1 größer wird. Bei a) müssten alle Sprünge +3 sein: −16, −13, −10, −7, … Die −9 passt nicht. Bei b) müssten alle −2 sein: 7, 5, 3, 1, −1, −3. Die −2 passt nicht.</p><p>Weg 2 klappt nur, wenn die <var>x</var>-Werte in Einerschritten wachsen.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e6">
+    <div class="exh"><span class="exn">6</span><h3><span class="pt">Teste do ponto</span><span class="de" lang="de">Punktprobe</span></h3><span class="lv" title="base / Basis">○</span><span class="src"><span class="t"><span class="pt">Manual p. 66, n.º 9</span><span class="de">Buch S. 66, Nr. 9</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Verifica se o ponto pertence ao gráfico da função <span class="nw"><var>y</var> = −3<var>x</var> − 2,5</span>.</p></div>
+      <div class="de" lang="de"><p>Liegt der Punkt auf dem Graphen der Funktion mit <span class="nw"><var>y</var> = −3<var>x</var> − 2,5</span>?</p></div>
+    </div>
+    <ol class="ab"><li>A(2,5|5)</li><li>B(0,5|−4)</li><li>C(−3|−6,5)</li><li>D(0|−2,5)</li></ol>
+    <div class="acts"><button type="button" class="tg" aria-controls="e6s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e6x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e6s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <p class="st"><span class="pt">a) Não. b) Sim. c) Não. d) Sim.</span><span class="de" lang="de">a) Nein. b) Ja. c) Nein. d) Ja.</span></p>
+    </div>
+    <div class="pane" id="e6x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <p class="st"><span class="pt">Substitui o <var>x</var> do ponto na regra e compara o resultado com o <var>y</var> do ponto.</span><span class="de" lang="de">Setze den <var>x</var>-Wert des Punktes in die Vorschrift ein und vergleiche das Ergebnis mit dem <var>y</var>-Wert des Punktes.</span></p>
+      <ul class="calc">
+        <li>a) −3·2,5 − 2,5 = −7,5 − 2,5 = −10 ≠ 5</li>
+        <li>b) −3·0,5 − 2,5 = −1,5 − 2,5 = −4 ✓</li>
+        <li>c) −3·(−3) − 2,5 = 9 − 2,5 = 6,5 ≠ −6,5</li>
+        <li>d) −3·0 − 2,5 = −2,5 ✓</li>
+      </ul>
+      <div class="bi">
+        <div class="pt"><p>Em c) o resultado é 6,5 e não −6,5: menos vezes menos dá mais. Em d) o ponto está no eixo dos <var>y</var> (<var>x</var> = 0), por isso o seu <var>y</var> é o número sozinho da regra, −2,5.</p></div>
+        <div class="de" lang="de"><p>Bei c) kommt 6,5 heraus, nicht −6,5: Minus mal minus ergibt plus. D liegt auf der <var>y</var>-Achse (<var>x</var> = 0), deshalb ist sein <var>y</var>-Wert die Zahl ohne <var>x</var> in der Vorschrift, −2,5.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <h3 class="grp"><span class="t"><span class="pt">3 Retas pela origem</span><span class="de">3 Ursprungsgeraden</span></span></h3>
+
+  <article class="ex" id="e7">
+    <div class="exh"><span class="exn">7</span><h3><span class="pt">Determina o declive</span><span class="de" lang="de">Bestimme die Steigung</span></h3><span class="lv" title="base / Basis">○</span><span class="src"><span class="t"><span class="pt">Manual p. 68, n.º 3, e p. 69, n.º 6 b)</span><span class="de">Buch S. 68, Nr. 3, und S. 69, Nr. 6 b)</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>A Emilia desenha retas que passam na origem. Determina o declive <var class="mv">m</var> e a equação de cada reta.</p><ol class="ab"><li>1 para a direita e 2 para cima</li><li>1 para a direita e 3 para baixo</li><li>3 para a direita e 12 para cima</li><li>2 para a direita e 8 para baixo</li><li>24 para a direita e 72 para baixo</li></ol></div>
+      <div class="de" lang="de"><p>Emilia zeichnet Geraden durch den Ursprung. Bestimme jeweils die Steigung <var class="mv">m</var> und die Gleichung.</p><ol class="ab"><li>1 nach rechts und 2 nach oben</li><li>1 nach rechts und 3 nach unten</li><li>3 nach rechts und 12 nach oben</li><li>2 nach rechts und 8 nach unten</li><li>24 nach rechts und 72 nach unten</li></ol></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e7s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e7x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e7s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <ol class="ab"><li><var class="mv">m</var> = 2, <var>y</var> = 2<var>x</var></li><li><var class="mv">m</var> = −3, <var>y</var> = −3<var>x</var></li><li><var class="mv">m</var> = 4, <var>y</var> = 4<var>x</var></li><li><var class="mv">m</var> = −4, <var>y</var> = −4<var>x</var></li><li><var class="mv">m</var> = −3, <var>y</var> = −3<var>x</var></li></ol>
+    </div>
+    <div class="pane" id="e7x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p>O declive é «quanto sobe» a dividir por «quanto anda para a direita»: <span class="nw"><var class="mv">m</var> = subida : avanço</span>. Para cima conta positivo, para baixo conta negativo.</p><ul><li>a) 2 : 1 = 2</li><li>b) −3 : 1 = −3</li><li>c) 12 : 3 = 4. Andar 3 e subir 12 é o mesmo que andar 1 e subir 4.</li><li>d) −8 : 2 = −4</li><li>e) −72 : 24 = −3. É a mesma reta de b), só que com um triângulo 24 vezes maior.</li></ul></div>
+        <div class="de" lang="de"><p>Die Steigung ist „wie weit es nach oben geht“ geteilt durch „wie weit es nach rechts geht“: <span class="nw"><var class="mv">m</var> = Höhenunterschied</span> : <span class="nw">Strecke nach rechts</span>. Nach oben zählt positiv, nach unten negativ.</p><ul><li>a) 2 : 1 = 2</li><li>b) −3 : 1 = −3</li><li>c) 12 : 3 = 4. 3 nach rechts und 12 nach oben ist dasselbe wie 1 nach rechts und 4 nach oben.</li><li>d) −8 : 2 = −4</li><li>e) −72 : 24 = −3. Das ist dieselbe Gerade wie bei b), nur mit einem 24-mal so großen Steigungsdreieck.</li></ul></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e8">
+    <div class="exh"><span class="exn">8</span><h3><span class="pt">Lê as equações</span><span class="de" lang="de">Gleichungen ablesen</span></h3><span class="lv" title="médio / mittel">◐</span><span class="src"><span class="t"><span class="pt">Manual p. 69, n.º 4 e 10 (adaptado)</span><span class="de">Buch S. 69, Nr. 4 und 10 (abgewandelt)</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Todas as retas passam na origem. Determina as suas equações.</p></div>
+      <div class="de" lang="de"><p>Alle Geraden gehen durch den Ursprung. Bestimme ihre Gleichungen.</p></div>
+    </div>
+    <div class="fig" data-g="e8q" data-alt="Retas g, h, i, k / Geraden g, h, i, k"></div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e8s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e8x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e8s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <p>g: <var>y</var> = 2<var>x</var> &nbsp; h: <var>y</var> = <span class="fr"><span>1</span><span>2</span></span><var>x</var> &nbsp; i: <var>y</var> = −<var>x</var> &nbsp; k: <var>y</var> = −<span class="fr"><span>1</span><span>3</span></span><var>x</var></p>
+    </div>
+    <div class="pane" id="e8x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p>Em cada reta procura um ponto que esteja exatamente num cruzamento da quadrícula. Da origem até esse ponto, conta quanto andas para a direita e quanto sobes ou desces. Depois <span class="nw"><var class="mv">m</var> = subida : avanço</span>.</p><ul><li><b>g</b> passa em (1|2): 2 : 1 = 2</li><li><b>h</b> passa em (2|1): 1 : 2 = <span class="fr"><span>1</span><span>2</span></span></li><li><b>i</b> passa em (1|−1): −1 : 1 = −1, e escreve-se <var>y</var> = −<var>x</var></li><li><b>k</b> passa em (3|−1): −1 : 3 = −<span class="fr"><span>1</span><span>3</span></span></li></ul></div>
+        <div class="de" lang="de"><p>Suche auf jeder Geraden einen Punkt, der genau auf einem Gitterpunkt liegt. Zähle vom Ursprung aus, wie weit es nach rechts und wie weit nach oben oder unten geht. Dann ist <span class="nw"><var class="mv">m</var> = Höhenunterschied</span> : <span class="nw">Strecke nach rechts</span>.</p><ul><li><b>g</b> geht durch (1|2): 2 : 1 = 2</li><li><b>h</b> geht durch (2|1): 1 : 2 = <span class="fr"><span>1</span><span>2</span></span></li><li><b>i</b> geht durch (1|−1): −1 : 1 = −1, man schreibt <var>y</var> = −<var>x</var></li><li><b>k</b> geht durch (3|−1): −1 : 3 = −<span class="fr"><span>1</span><span>3</span></span></li></ul></div>
+      </div>
+      <div class="minis">
+        <figure><div class="fig" data-g="e8a" data-alt="g"></div><figcaption>g</figcaption></figure>
+        <figure><div class="fig" data-g="e8b" data-alt="h"></div><figcaption>h</figcaption></figure>
+        <figure><div class="fig" data-g="e8c" data-alt="i"></div><figcaption>i</figcaption></figure>
+        <figure><div class="fig" data-g="e8d" data-alt="k"></div><figcaption>k</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e9">
+    <div class="exh"><span class="exn">9</span><h3><span class="pt">Desenha retas com declive em fração</span><span class="de" lang="de">Geraden mit Bruch-Steigung zeichnen</span></h3><span class="lv" title="médio / mittel">◐</span><span class="src"><span class="t"><span class="pt">Manual p. 69, n.º 9</span><span class="de">Buch S. 69, Nr. 9</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Desenha as retas num referencial.</p></div>
+      <div class="de" lang="de"><p>Zeichne die Geraden in ein Koordinatensystem.</p></div>
+    </div>
+    <ol class="ab"><li>g: <var>y</var> = <span class="fr"><span>1</span><span>3</span></span><var>x</var></li><li>g: <var>y</var> = −<span class="fr"><span>3</span><span>4</span></span><var>x</var></li><li>g: <var>y</var> = <span class="fr"><span>5</span><span>4</span></span><var>x</var></li></ol>
+    <div class="acts"><button type="button" class="tg" aria-controls="e9s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e9x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e9s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <div class="minis n3">
+        <figure><div class="fig" data-g="e9a" data-alt="a"></div><figcaption>a) <var>y</var> = <span class="fr"><span>1</span><span>3</span></span><var>x</var></figcaption></figure>
+        <figure><div class="fig" data-g="e9b" data-alt="b"></div><figcaption>b) <var>y</var> = −<span class="fr"><span>3</span><span>4</span></span><var>x</var></figcaption></figure>
+        <figure><div class="fig" data-g="e9c" data-alt="c"></div><figcaption>c) <var>y</var> = <span class="fr"><span>5</span><span>4</span></span><var>x</var></figcaption></figure>
+      </div>
+    </div>
+    <div class="pane" id="e9x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p>Com um declive em fração, não marques pontos como (1|0,33…): não se conseguem desenhar com rigor. Usa a fração como uma escada:</p><ul><li>o <b>denominador</b> diz quanto andas para a <b>direita</b>;</li><li>o <b>numerador</b> diz quanto sobes (ou desces, se a fração for negativa).</li></ul><p>a) 3 para a direita e 1 para cima, até (3|1). b) 4 para a direita e 3 para baixo, até (4|−3). c) 4 para a direita e 5 para cima, até (4|5). Liga a origem a esse ponto e prolonga a reta para os dois lados.</p></div>
+        <div class="de" lang="de"><p>Bei einer Bruch-Steigung trägst du keine Punkte wie (1|0,33…) ein, die kann man nicht genau zeichnen. Nimm den Bruch als Treppe:</p><ul><li>der <b>Nenner</b> sagt, wie weit es nach <b>rechts</b> geht;</li><li>der <b>Zähler</b> sagt, wie weit es nach oben geht (bei negativem Bruch nach unten).</li></ul><p>a) 3 nach rechts und 1 nach oben, bis (3|1). b) 4 nach rechts und 3 nach unten, bis (4|−3). c) 4 nach rechts und 5 nach oben, bis (4|5). Verbinde den Ursprung mit diesem Punkt und verlängere die Gerade nach beiden Seiten.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e10">
+    <div class="exh"><span class="exn">10</span><h3><span class="pt">Declive em percentagem</span><span class="de" lang="de">Steigung in Prozent</span></h3><span class="lv" title="mais difícil / schwieriger">●</span><span class="src"><span class="t"><span class="pt">Manual p. 70, n.º 16 e 17 (adaptado)</span><span class="de">Buch S. 70, Nr. 16 und 17 (abgewandelt)</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Em estradas e caminhos de ferro, o declive costuma vir em percentagem. 12 % quer dizer que em cada 100 m na horizontal se sobe 12 m, ou seja <span class="nw"><var class="mv">m</var> = <span class="fr"><span>12</span><span>100</span></span> = 0,12</span>.</p><ol class="ab"><li>Um comboio de cremalheira sobe 300 m ao longo de 1000 m na horizontal. Indica o declive em fração, em número decimal e em percentagem, e escreve uma equação para a linha (<var>x</var> e <var>y</var> em metros, a começar na origem).</li><li>Uma estrada tem 8 % de declive. Quantos metros sobe ao longo de 2,5 km na horizontal?</li><li>O Paul acha que trepar um rochedo na vertical corresponde a um declive de 100 %. A Paula discorda: a 45° já há 100 %, por isso na vertical teriam de ser 200 %. Quem tem razão?</li></ol></div>
+      <div class="de" lang="de"><p>Bei Straßen und Bahnen gibt man die Steigung oft in Prozent an. 12 % bedeutet: Auf 100 m waagerechter Strecke geht es 12 m nach oben, also <span class="nw"><var class="mv">m</var> = <span class="fr"><span>12</span><span>100</span></span> = 0,12</span>.</p><ol class="ab"><li>Eine Zahnradbahn überwindet auf 1000 m waagerechter Strecke 300 m Höhe. Gib die Steigung als Bruch, als Dezimalzahl und in Prozent an und beschreibe die Bahn mit einer Gleichung (<var>x</var> und <var>y</var> in Metern, Start im Ursprung).</li><li>Eine Straße hat 8 % Steigung. Wie viele Meter steigt sie auf 2,5 km waagerechter Strecke?</li><li>Paul meint, senkrecht an einem Felsen hochzuklettern sei eine Steigung von 100 %. Paula widerspricht: Schon bei 45° habe man 100 %, also müssten es senkrecht 200 % sein. Wer hat recht?</li></ol></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e10s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e10x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e10s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><ol class="ab"><li><span class="fr"><span>300</span><span>1000</span></span> = <span class="fr"><span>3</span><span>10</span></span> = 0,3 = 30 %; <span class="nw"><var>y</var> = 0,3<var>x</var></span></li><li>200 m</li><li>A Paula tem razão nos 45° (que são 100 %), mas nenhum dos dois tem razão quanto à vertical: aí o declive não é um número, nem 100 % nem 200 %.</li></ol></div>
+        <div class="de" lang="de"><ol class="ab"><li><span class="fr"><span>300</span><span>1000</span></span> = <span class="fr"><span>3</span><span>10</span></span> = 0,3 = 30 %; <span class="nw"><var>y</var> = 0,3<var>x</var></span></li><li>200 m</li><li>Paula hat bei 45° recht (das sind 100 %), aber für senkrecht haben beide unrecht: Dafür gibt es keine Zahl, weder 100 % noch 200 %.</li></ol></div>
+      </div>
+    </div>
+    <div class="pane" id="e10x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p><b>a)</b> <span class="nw"><var class="mv">m</var> = subida : avanço</span> <span class="nw">= 300 : 1000 = 0,3</span>. Em percentagem, multiplica por 100: 30 %. A linha começa em (0|0), por isso <span class="nw"><var>y</var> = 0,3<var>x</var></span>.</p><p><b>b)</b> 8 % = 0,08 e 2,5 km = 2500 m. Subida: 0,08 · 2500 = 200 m.</p><p><b>c)</b> 100 % quer dizer subir 1 m por cada 1 m na horizontal: é a inclinação de 45° da figura. 200 % é subir 2 m por cada 1 m, mais inclinado mas ainda não vertical. Quanto mais a encosta se aproxima da vertical, maior fica a percentagem, sem limite. Numa parede vertical não se avança nada na horizontal, e não se pode dividir por 0. Para a vertical não existe percentagem.</p></div>
+        <div class="de" lang="de"><p><b>a)</b> <span class="nw"><var class="mv">m</var> = Höhenunterschied : Strecke</span> <span class="nw">= 300 : 1000 = 0,3</span>. In Prozent mal 100: 30 %. Die Bahn beginnt in (0|0), also <span class="nw"><var>y</var> = 0,3<var>x</var></span>.</p><p><b>b)</b> 8 % = 0,08 und 2,5 km = 2500 m. Höhenunterschied: 0,08 · 2500 = 200 m.</p><p><b>c)</b> 100 % heißt 1 m nach oben pro 1 m waagerecht: Das ist die Steigung bei 45° in der Abbildung. 200 % heißt 2 m nach oben pro 1 m, steiler, aber noch nicht senkrecht. Je näher der Hang an die Senkrechte kommt, desto größer wird die Prozentzahl, ohne Grenze. An einer senkrechten Wand kommt man waagerecht gar nicht voran, und durch 0 kann man nicht teilen. Für senkrecht gibt es keine Prozentangabe.</p></div>
+      </div>
+      <div class="fig" data-g="e10x" data-alt="30 %, 100 %, 200 %"></div>
+    </div>
+  </article>
+
+  <h3 class="grp"><span class="t"><span class="pt">4 Funções lineares</span><span class="de">4 Lineare Funktionen</span></span></h3>
+
+  <article class="ex" id="e11">
+    <div class="exh"><span class="exn">11</span><h3><span class="pt">Indica <var class="mv">m</var> e <var class="cv">c</var></span><span class="de" lang="de">Gib <var class="mv">m</var> und <var class="cv">c</var> an</span></h3><span class="lv" title="base / Basis">○</span><span class="src"><span class="t"><span class="pt">Manual p. 72, n.º 1</span><span class="de">Buch S. 72, Nr. 1</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Indica o declive <var class="mv">m</var> e a ordenada na origem <var class="cv">c</var> de cada reta.</p></div>
+      <div class="de" lang="de"><p>Gib die Steigung <var class="mv">m</var> und den <var>y</var>-Achsenabschnitt <var class="cv">c</var> jeder Geraden an.</p></div>
+    </div>
+    <ol class="ab"><li><var>y</var> = 2<var>x</var> + 3</li><li><var>y</var> = 5<var>x</var> − 3</li><li><var>y</var> = −2<var>x</var> − 7</li><li><var>y</var> = 3<var>x</var></li><li><var>y</var> = −2</li><li><var>y</var> = −<var>x</var> + 4</li></ol>
+    <div class="acts"><button type="button" class="tg" aria-controls="e11s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e11x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e11s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <ol class="ab"><li><var class="mv">m</var> = 2, <var class="cv">c</var> = 3</li><li><var class="mv">m</var> = 5, <var class="cv">c</var> = −3</li><li><var class="mv">m</var> = −2, <var class="cv">c</var> = −7</li><li><var class="mv">m</var> = 3, <var class="cv">c</var> = 0</li><li><var class="mv">m</var> = 0, <var class="cv">c</var> = −2</li><li><var class="mv">m</var> = −1, <var class="cv">c</var> = 4</li></ol>
+    </div>
+    <div class="pane" id="e11x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p>Compara sempre com <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var> + <var class="cv">c</var></span>:</p><ul><li><var class="mv">m</var> é o número que multiplica o <var>x</var>, <b>com o sinal</b>;</li><li><var class="cv">c</var> é o número sozinho, <b>com o sinal</b>: em 5<var>x</var> − 3, <var class="cv">c</var> = −3;</li><li>sem número sozinho, <var class="cv">c</var> = 0 e a reta passa na origem, como em d);</li><li>sem <var>x</var>, <var class="mv">m</var> = 0 e a reta é horizontal, como em e);</li><li>−<var>x</var> quer dizer −1·<var>x</var>, por isso em f) <var class="mv">m</var> = −1.</li></ul></div>
+        <div class="de" lang="de"><p>Vergleiche immer mit <span class="nw"><var>y</var> = <var class="mv">m</var>·<var>x</var> + <var class="cv">c</var></span>:</p><ul><li><var class="mv">m</var> ist die Zahl vor dem <var>x</var>, <b>mit Vorzeichen</b>;</li><li><var class="cv">c</var> ist die Zahl ohne <var>x</var>, <b>mit Vorzeichen</b>: Bei 5<var>x</var> − 3 ist <var class="cv">c</var> = −3;</li><li>gibt es keine Zahl ohne <var>x</var>, ist <var class="cv">c</var> = 0 und die Gerade geht durch den Ursprung, wie bei d);</li><li>kommt kein <var>x</var> vor, ist <var class="mv">m</var> = 0 und die Gerade waagerecht, wie bei e);</li><li>−<var>x</var> bedeutet −1·<var>x</var>, also ist bei f) <var class="mv">m</var> = −1.</li></ul></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e12">
+    <div class="exh"><span class="exn">12</span><h3><span class="pt">Desenha duas retas</span><span class="de" lang="de">Zwei Geraden zeichnen</span></h3><span class="lv" title="base / Basis">○</span><span class="src"><span class="t"><span class="pt">Manual p. 73, n.º 7</span><span class="de">Buch S. 73, Nr. 7</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Desenha num referencial as retas <span class="nw">g: <var>y</var> = 2<var>x</var> − 3</span> e <span class="nw">h: <var>y</var> = −4<var>x</var> + 1</span>.</p></div>
+      <div class="de" lang="de"><p>Zeichne die Geraden <span class="nw">g: <var>y</var> = 2<var>x</var> − 3</span> und <span class="nw">h: <var>y</var> = −4<var>x</var> + 1</span> in ein Koordinatensystem.</p></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e12s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e12x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e12s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <div class="fig" data-g="e12s" data-alt="g e h / g und h"></div>
+    </div>
+    <div class="pane" id="e12x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p>Três passos para cada reta:</p><ol><li>Marca a ordenada na origem no eixo dos <var>y</var>: g começa em (0|−3), h em (0|1).</li><li>Usa o declive como um degrau: em g, 1 para a direita e 2 para cima, até (1|−1); em h, 1 para a direita e 4 para baixo, até (1|−3).</li><li>Traça a reta pelos dois pontos e prolonga-a. Confirma com um terceiro ponto: em g, <var>x</var> = 3 dá <var>y</var> = 3.</li></ol></div>
+        <div class="de" lang="de"><p>Drei Schritte für jede Gerade:</p><ol><li>Den <var>y</var>-Achsenabschnitt auf der <var>y</var>-Achse markieren: g beginnt bei (0|−3), h bei (0|1).</li><li>Die Steigung als Stufe nutzen: bei g 1 nach rechts und 2 nach oben, bis (1|−1); bei h 1 nach rechts und 4 nach unten, bis (1|−3).</li><li>Die Gerade durch beide Punkte zeichnen und verlängern. Kontrolle mit einem dritten Punkt: Bei g gehört zu <var>x</var> = 3 der Wert <var>y</var> = 3.</li></ol></div>
+      </div>
+      <div class="minis n2">
+        <figure><div class="fig" data-g="e12a" data-alt="g"></div><figcaption>g: <var>y</var> = 2<var>x</var> − 3</figcaption></figure>
+        <figure><div class="fig" data-g="e12b" data-alt="h"></div><figcaption>h: <var>y</var> = −4<var>x</var> + 1</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e13">
+    <div class="exh"><span class="exn">13</span><h3><span class="pt">Lê as equações</span><span class="de" lang="de">Gleichungen ablesen</span></h3><span class="lv" title="médio / mittel">◐</span><span class="src"><span class="t"><span class="pt">Manual p. 73, n.º 5 e 9 (adaptado)</span><span class="de">Buch S. 73, Nr. 5 und 9 (abgewandelt)</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Determina o declive, a ordenada na origem e a equação de cada reta.</p></div>
+      <div class="de" lang="de"><p>Bestimme Steigung, <var>y</var>-Achsenabschnitt und Gleichung jeder Geraden.</p></div>
+    </div>
+    <div class="fig" data-g="e13q" data-alt="Retas g, h, i, k / Geraden g, h, i, k"></div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e13s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e13x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e13s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <ul class="calc">
+        <li>g: <var class="mv">m</var> = 1, <var class="cv">c</var> = 1, <span class="nw"><var>y</var> = <var>x</var> + 1</span></li>
+        <li>h: <var class="mv">m</var> = −2, <var class="cv">c</var> = 3, <span class="nw"><var>y</var> = −2<var>x</var> + 3</span></li>
+        <li>i: <var class="mv">m</var> = <span class="fr"><span>1</span><span>2</span></span>, <var class="cv">c</var> = −3, <span class="nw"><var>y</var> = <span class="fr"><span>1</span><span>2</span></span><var>x</var> − 3</span></li>
+        <li>k: <var class="mv">m</var> = 0, <var class="cv">c</var> = 2, <span class="nw"><var>y</var> = 2</span></li>
+      </ul>
+    </div>
+    <div class="pane" id="e13x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p>Primeiro o <var class="cv">c</var>, depois o <var class="mv">m</var>:</p><ol><li><b><var class="cv">c</var></b>: vê onde a reta corta o eixo dos <var>y</var>. g em 1, h em 3, i em −3, k em 2.</li><li><b><var class="mv">m</var></b>: a partir desse ponto, anda para a direita até voltares a cair num cruzamento da quadrícula e conta quanto subiste ou desceste. g: 1 para a direita e 1 para cima, <var class="mv">m</var> = 1. h: 1 para a direita e 2 para baixo, <var class="mv">m</var> = −2. i: 2 para a direita e 1 para cima, <var class="mv">m</var> = <span class="fr"><span>1</span><span>2</span></span>. k é horizontal: <var class="mv">m</var> = 0.</li></ol><p>Confirma sempre com outro ponto: h passa em (2|−1), e −2·2 + 3 = −1.</p></div>
+        <div class="de" lang="de"><p>Erst <var class="cv">c</var>, dann <var class="mv">m</var>:</p><ol><li><b><var class="cv">c</var></b>: Schau, wo die Gerade die <var>y</var>-Achse schneidet. g bei 1, h bei 3, i bei −3, k bei 2.</li><li><b><var class="mv">m</var></b>: Gehe von diesem Punkt aus nach rechts, bis du wieder genau auf einem Gitterpunkt landest, und zähle, wie weit es nach oben oder unten ging. g: 1 nach rechts und 1 nach oben, <var class="mv">m</var> = 1. h: 1 nach rechts und 2 nach unten, <var class="mv">m</var> = −2. i: 2 nach rechts und 1 nach oben, <var class="mv">m</var> = <span class="fr"><span>1</span><span>2</span></span>. k ist waagerecht: <var class="mv">m</var> = 0.</li></ol><p>Prüfe immer mit einem zweiten Punkt: h geht durch (2|−1), und −2·2 + 3 = −1.</p></div>
+      </div>
+      <div class="minis">
+        <figure><div class="fig" data-g="e13a" data-alt="g"></div><figcaption>g</figcaption></figure>
+        <figure><div class="fig" data-g="e13b" data-alt="h"></div><figcaption>h</figcaption></figure>
+        <figure><div class="fig" data-g="e13c" data-alt="i"></div><figcaption>i</figcaption></figure>
+        <figure><div class="fig" data-g="e13d" data-alt="k"></div><figcaption>k</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e14">
+    <div class="exh"><span class="exn">14</span><h3><span class="pt">Retas paralelas</span><span class="de" lang="de">Parallele Geraden</span></h3><span class="lv" title="base / Basis">○</span><span class="src"><span class="t"><span class="pt">Manual p. 72, n.º 3</span><span class="de">Buch S. 72, Nr. 3</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Escreve as equações de três retas diferentes que sejam paralelas à reta <span class="nw">g: <var>y</var> = 7<var>x</var> − 1</span>.</p></div>
+      <div class="de" lang="de"><p>Gib die Gleichungen von drei verschiedenen Geraden an, die zur Geraden <span class="nw">g: <var>y</var> = 7<var>x</var> − 1</span> parallel sind.</p></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e14s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e14x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e14s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <p class="st"><span class="pt">Por exemplo <var>y</var> = 7<var>x</var>, <var>y</var> = 7<var>x</var> + 2 e <var>y</var> = 7<var>x</var> − 5. Serve qualquer <span class="nw"><var>y</var> = 7<var>x</var> + <var class="cv">c</var></span> com <var class="cv">c</var> ≠ −1.</span><span class="de" lang="de">Zum Beispiel <var>y</var> = 7<var>x</var>, <var>y</var> = 7<var>x</var> + 2 und <var>y</var> = 7<var>x</var> − 5. Jede Gerade <span class="nw"><var>y</var> = 7<var>x</var> + <var class="cv">c</var></span> mit <var class="cv">c</var> ≠ −1 ist richtig.</span></p>
+    </div>
+    <div class="pane" id="e14x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <p class="st"><span class="pt">Retas paralelas têm a mesma inclinação, ou seja, o mesmo declive: <var class="mv">m</var> = 7. Só muda o sítio onde cortam o eixo dos <var>y</var>, o <var class="cv">c</var>. Com <var class="cv">c</var> = −1 obtinhas outra vez a reta g, e não uma reta nova.</span><span class="de" lang="de">Parallele Geraden sind gleich steil, haben also dieselbe Steigung: <var class="mv">m</var> = 7. Anders ist nur die Stelle, an der sie die <var>y</var>-Achse schneiden, also <var class="cv">c</var>. Mit <var class="cv">c</var> = −1 hättest du wieder g selbst und keine neue Gerade.</span></p>
+    </div>
+  </article>
+
+  <article class="ex" id="e15">
+    <div class="exh"><span class="exn">15</span><h3><span class="pt">Táxi Blitz</span><span class="de" lang="de">Taxi Blitz</span></h3><span class="lv" title="médio / mittel">◐</span><span class="src"><span class="t"><span class="pt">Manual p. 71 (problema de abertura)</span><span class="de">Buch S. 71 (Einstiegsaufgabe)</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Na empresa de táxis Blitz, o preço de uma viagem é um preço base fixo mais um valor por quilómetro. Uma viagem de 7 km custou 17 € e uma de 10 km custou 23 €.</p><ol class="ab"><li>Quanto custa cada quilómetro?</li><li>Qual é o preço base?</li><li>Escreve a regra que dá o preço <var>y</var> (em €) para <var>x</var> km.</li><li>Quanto custa uma viagem de 9 km?</li><li>O preço é proporcional à distância? Justifica.</li></ol></div>
+      <div class="de" lang="de"><p>Beim Taxiunternehmen Blitz besteht der Fahrpreis aus einem festen Grundpreis und einem Betrag pro Kilometer. Eine Fahrt über 7 km kostete 17 €, eine Fahrt über 10 km kostete 23 €.</p><ol class="ab"><li>Wie viel kostet ein Kilometer?</li><li>Wie hoch ist der Grundpreis?</li><li>Gib die Vorschrift an, die der Fahrstrecke <var>x</var> (in km) den Fahrpreis <var>y</var> (in €) zuordnet.</li><li>Was kostet eine Fahrt über 9 km?</li><li>Ist der Fahrpreis proportional zur Fahrstrecke? Begründe.</li></ol></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e15s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e15x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e15s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <ol class="ab"><li>2 €</li><li>3 €</li><li><var>y</var> = 2<var>x</var> + 3</li><li>21 €</li><li><span class="t"><span class="pt">Não.</span><span class="de">Nein.</span></span></li></ol>
+    </div>
+    <div class="pane" id="e15x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p><b>a)</b> De 7 km para 10 km são mais 3 km, e o preço sobe 23 − 17 = 6 €. Logo 1 km custa 6 : 3 = 2 €. Este é o declive: <var class="mv">m</var> = 2.</p><p><b>b)</b> Os 7 km custam 7 · 2 = 14 €, mas pagaram-se 17 €. Os 3 € que sobram são o preço base, que se paga antes de o táxi andar: <var class="cv">c</var> = 3.</p><p><b>c)</b> <var>y</var> = 2<var>x</var> + 3. Confirma com 10 km: 2·10 + 3 = 23 € ✓.</p><p><b>d)</b> 2·9 + 3 = 21 €.</p><p><b>e)</b> Não. Com 0 km já se pagam 3 €, por isso a reta não passa na origem. E 20 km custam 43 €, não o dobro de 23 €.</p></div>
+        <div class="de" lang="de"><p><b>a)</b> Von 7 km zu 10 km sind es 3 km mehr, und der Preis steigt um 23 − 17 = 6 €. Also kostet 1 km 6 : 3 = 2 €. Das ist die Steigung: <var class="mv">m</var> = 2.</p><p><b>b)</b> 7 km kosten 7 · 2 = 14 €, bezahlt wurden aber 17 €. Die übrigen 3 € sind der Grundpreis, den man schon vor dem Losfahren zahlt: <var class="cv">c</var> = 3.</p><p><b>c)</b> <var>y</var> = 2<var>x</var> + 3. Probe mit 10 km: 2·10 + 3 = 23 € ✓.</p><p><b>d)</b> 2·9 + 3 = 21 €.</p><p><b>e)</b> Nein. Schon bei 0 km zahlt man 3 €, die Gerade geht also nicht durch den Ursprung. Und 20 km kosten 43 €, nicht das Doppelte von 23 €.</p></div>
+      </div>
+      <div class="fig" data-g="e15x" data-alt="Preço do táxi / Taxipreis"></div>
+    </div>
+  </article>
+
+  <article class="ex" id="e16">
+    <div class="exh"><span class="exn">16</span><h3><span class="pt">A vela</span><span class="de" lang="de">Die Kerze</span></h3><span class="lv" title="médio / mittel">◐</span><span class="src"><span class="t"><span class="pt">Manual p. 78, n.º 10 b)</span><span class="de">Buch S. 78, Nr. 10 b)</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Uma vela está a arder. A sua altura <var>y</var> (em cm) ao fim de <var>x</var> horas é dada por <span class="nw"><var>y</var> = −0,75<var>x</var> + 10</span>.</p><ol class="ab"><li>Que altura tinha a vela no início?</li><li>Quantos centímetros arde por hora?</li><li>Que altura tem ao fim de 4 horas?</li><li>Ao fim de quanto tempo acaba de arder?</li></ol></div>
+      <div class="de" lang="de"><p>Eine Kerze brennt. Für ihre Länge <var>y</var> (in cm) nach <var>x</var> Stunden gilt <span class="nw"><var>y</var> = −0,75<var>x</var> + 10</span>.</p><ol class="ab"><li>Wie lang war die Kerze am Anfang?</li><li>Um wie viele Zentimeter brennt sie pro Stunde ab?</li><li>Wie lang ist sie nach 4 Stunden?</li><li>Nach welcher Zeit ist sie ganz abgebrannt?</li></ol></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e16s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e16x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e16s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <ol class="ab"><li>10 cm</li><li>0,75 cm</li><li>7 cm</li><li><span class="t"><span class="pt">ao fim de 13 h 20 min</span><span class="de">nach 13 h 20 min</span></span></li></ol>
+    </div>
+    <div class="pane" id="e16x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p><b>a)</b> No início <var>x</var> = 0, e fica só o número sozinho: <var>y</var> = 10. É a ordenada na origem, <var class="cv">c</var> = 10.</p><p><b>b)</b> O declive é <var class="mv">m</var> = −0,75: por cada hora que passa, a altura <b>diminui</b> 0,75 cm. O sinal menos diz que a vela encolhe.</p><p><b>c)</b> −0,75·4 + 10 = −3 + 10 = 7 cm.</p><p><b>d)</b> A vela acaba quando <var>y</var> = 0. Tem 10 cm e perde 0,75 cm por hora: 10 : 0,75 = 13,33… horas. 0,33… h é um terço de hora, 20 minutos. Resposta: 13 h 20 min.</p></div>
+        <div class="de" lang="de"><p><b>a)</b> Am Anfang ist <var>x</var> = 0, und es bleibt nur die Zahl ohne <var>x</var>: <var>y</var> = 10. Das ist der <var>y</var>-Achsenabschnitt <var class="cv">c</var> = 10.</p><p><b>b)</b> Die Steigung ist <var class="mv">m</var> = −0,75: Pro Stunde <b>nimmt</b> die Länge um 0,75 cm <b>ab</b>. Das Minus bedeutet, dass die Kerze kürzer wird.</p><p><b>c)</b> −0,75·4 + 10 = −3 + 10 = 7 cm.</p><p><b>d)</b> Die Kerze ist abgebrannt, wenn <var>y</var> = 0 ist. Sie ist 10 cm lang und verliert pro Stunde 0,75 cm: 10 : 0,75 = 13,33… Stunden. 0,33… h ist eine Drittelstunde, also 20 Minuten. Antwort: nach 13 h 20 min.</p></div>
+      </div>
+      <div class="fig" data-g="e16x" data-alt="Altura da vela / Länge der Kerze"></div>
+    </div>
+  </article>
+
+  <h3 class="grp"><span class="t"><span class="pt">5 Proporcionalidade</span><span class="de">5 Proportionalität</span></span></h3>
+
+  <article class="ex" id="e17">
+    <div class="exh"><span class="exn">17</span><h3><span class="pt">Proporcional ou não?</span><span class="de" lang="de">Proportional oder nicht?</span></h3><span class="lv" title="base / Basis">○</span><span class="src"><span class="t"><span class="pt">Manual p. 77, n.º 3, 4 e 6</span><span class="de">Buch S. 77, Nr. 3, 4 und 6</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>Verifica se há proporcionalidade direta.</p></div>
+      <div class="de" lang="de"><p>Prüfe, ob ein proportionaler Zusammenhang vorliegt.</p></div>
+    </div>
+    <p style="margin:8px 0 0"><b>a)</b></p>
+    <div class="sc"><table class="vt"><tr><th><var>x</var></th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th><var>y</var></th><td>1,5</td><td>3</td><td>4,5</td><td>6</td><td>7,5</td></tr></table></div>
+    <p style="margin:8px 0 0"><b>b)</b></p>
+    <div class="sc"><table class="vt"><tr><th><var>x</var></th><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td></tr><tr><th><var>y</var></th><td>3</td><td>9</td><td>15</td><td>21</td><td>29</td></tr></table></div>
+    <p style="margin:8px 0 0"><b>c)</b></p>
+    <div class="sc"><table class="vt"><tr><th><var>x</var></th><td>0</td><td>1</td><td>2</td><td>3</td><td>5</td><td>10</td></tr><tr><th><var>y</var></th><td>0</td><td>−0,75</td><td>−1,5</td><td>−2,25</td><td>−3,25</td><td>−7,5</td></tr></table></div>
+    <ol class="ab" style="counter-reset:i 3"><li><var>y</var> = 4<var>x</var></li><li><var>y</var> = <var>x</var></li><li><var>y</var> = 2,17<var>x</var> + 3</li><li><var>y</var> = −0,2<var>x</var></li></ol>
+    <div class="acts"><button type="button" class="tg" aria-controls="e17s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e17x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e17s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <p class="st"><span class="pt">Proporcionais: d), e) e g). Não proporcionais: a), b), c) e f).</span><span class="de" lang="de">Proportional: d), e) und g). Nicht proportional: a), b), c) und f).</span></p>
+    </div>
+    <div class="pane" id="e17x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p>Numa proporcionalidade direta, <var>y</var> : <var>x</var> dá sempre o mesmo número e a <var>x</var> = 0 corresponde <var>y</var> = 0. Faz as divisões:</p><ul><li><b>a)</b> logo em <var>x</var> = 0 temos <var>y</var> = 1,5, e não 0. Além disso, 3 : 1 = 3 mas 4,5 : 2 = 2,25. <b>Cuidado:</b> os <var>y</var> sobem sempre 1,5, por isso é uma função linear, <span class="nw"><var>y</var> = 1,5<var>x</var> + 1,5</span>, mas <b>não</b> é proporcional.</li><li><b>b)</b> 3 : 1, 9 : 3, 15 : 5 e 21 : 7 dão 3, mas 29 : 9 ≈ 3,2. Para ser proporcional, o último valor teria de ser 27.</li><li><b>c)</b> todas as divisões dão −0,75 menos uma: −3,25 : 5 = −0,65. Devia ser −3,75.</li><li><b>d) a g)</b> só são proporcionais as regras da forma <var>y</var> = <var class="mv">m</var>·<var>x</var>: d), e) e g). A f) tem «+ 3», por isso não passa na origem.</li></ul></div>
+        <div class="de" lang="de"><p>Bei einem proportionalen Zusammenhang ergibt <var>y</var> : <var>x</var> immer dieselbe Zahl, und zu <var>x</var> = 0 gehört <var>y</var> = 0. Rechne die Quotienten aus:</p><ul><li><b>a)</b> Schon bei <var>x</var> = 0 ist <var>y</var> = 1,5 und nicht 0. Außerdem ist 3 : 1 = 3, aber 4,5 : 2 = 2,25. <b>Vorsicht:</b> Die <var>y</var>-Werte steigen immer um 1,5, es ist also eine lineare Funktion, <span class="nw"><var>y</var> = 1,5<var>x</var> + 1,5</span>, aber <b>nicht</b> proportional.</li><li><b>b)</b> 3 : 1, 9 : 3, 15 : 5 und 21 : 7 ergeben 3, aber 29 : 9 ≈ 3,2. Damit es proportional wäre, müsste der letzte Wert 27 sein.</li><li><b>c)</b> Alle Quotienten ergeben −0,75 bis auf einen: −3,25 : 5 = −0,65. Richtig wäre −3,75.</li><li><b>d) bis g)</b> Proportional sind nur Vorschriften der Form <var>y</var> = <var class="mv">m</var>·<var>x</var>: d), e) und g). Bei f) steht „+ 3“, die Gerade geht also nicht durch den Ursprung.</li></ul></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e18">
+    <div class="exh"><span class="exn">18</span><h3><span class="pt">O elevador da torre de televisão</span><span class="de" lang="de">Der Aufzug im Fernsehturm</span></h3><span class="lv" title="médio / mittel">◐</span><span class="src"><span class="t"><span class="pt">Manual p. 77, n.º 7</span><span class="de">Buch S. 77, Nr. 7</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>A torre de televisão de Estugarda tem 216 m de altura. O elevador sobe sempre à mesma velocidade, 5 m por segundo.</p><ol class="ab"><li>Escreve a regra que dá a altura <var>y</var> (em m) atingida ao fim de <var>x</var> segundos.</li><li>Ao fim de quantos segundos chega aos 60 m?</li><li>A que altura está ao fim de 17 segundos?</li><li>O miradouro fica a 150 m. Quanto tempo demora a viagem até lá?</li></ol></div>
+      <div class="de" lang="de"><p>Der Stuttgarter Fernsehturm ist 216 m hoch. Sein Aufzug fährt gleichmäßig 5 m pro Sekunde.</p><ol class="ab"><li>Gib die Vorschrift an, mit der man die nach <var>x</var> Sekunden erreichte Höhe <var>y</var> (in m) berechnet.</li><li>Nach wie vielen Sekunden ist der Aufzug 60 m hoch?</li><li>Wie hoch ist er nach 17 Sekunden?</li><li>Die Aussichtsplattform liegt in 150 m Höhe. Wie lange dauert die Fahrt dorthin?</li></ol></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e18s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e18x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e18s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <ol class="ab"><li><var>y</var> = 5<var>x</var></li><li>12 s</li><li>85 m</li><li>30 s</li></ol>
+    </div>
+    <div class="pane" id="e18x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p><b>a)</b> Em cada segundo sobe 5 m, e parte do chão (0 s, 0 m). Ao dobro do tempo corresponde o dobro da altura: é proporcional, <span class="nw"><var>y</var> = 5<var>x</var></span>.</p><p><b>b)</b> Procura o <var>x</var> com 5<var>x</var> = 60: <var>x</var> = 60 : 5 = 12 s.</p><p><b>c)</b> <var>y</var> = 5·17 = 85 m.</p><p><b>d)</b> 150 : 5 = 30 s.</p><p>Os 216 m são a altura total da torre e não entram em nenhuma conta. Os problemas às vezes trazem dados a mais.</p></div>
+        <div class="de" lang="de"><p><b>a)</b> Pro Sekunde geht es 5 m nach oben, und der Aufzug startet unten (0 s, 0 m). Doppelte Zeit, doppelte Höhe: proportional, <span class="nw"><var>y</var> = 5<var>x</var></span>.</p><p><b>b)</b> Gesucht ist <var>x</var> mit 5<var>x</var> = 60: <var>x</var> = 60 : 5 = 12 s.</p><p><b>c)</b> <var>y</var> = 5·17 = 85 m.</p><p><b>d)</b> 150 : 5 = 30 s.</p><p>Die 216 m sind die Gesamthöhe des Turms und werden für keine Rechnung gebraucht. Aufgaben enthalten manchmal mehr Angaben als nötig.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e19">
+    <div class="exh"><span class="exn">19</span><h3><span class="pt">O carro elétrico</span><span class="de" lang="de">Das Elektroauto</span></h3><span class="lv" title="médio / mittel">◐</span><span class="src"><span class="t"><span class="pt">Manual p. 78, n.º 12</span><span class="de">Buch S. 78, Nr. 12</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>O Sr. Gerbach tem um carro elétrico. A eletricidade para 100 km custa cerca de 4 €.</p><ol class="ab"><li>Escreve a regra que dá o custo <var>y</var> (em €) para <var>x</var> km. Quanto custam 420 km?</li><li>Em 210 dias de trabalho, ele vai de carro à empresa, a 12 km de casa, e volta. Quanto gasta ao todo em eletricidade?</li></ol></div>
+      <div class="de" lang="de"><p>Herr Gerbach fährt ein Elektroauto. Der Strom für 100 km kostet etwa 4 €.</p><ol class="ab"><li>Gib eine Vorschrift an, die der Strecke <var>x</var> (in km) die Kosten <var>y</var> (in €) zuordnet. Was kosten 420 km?</li><li>An 210 Arbeitstagen fährt er zu seiner Firma, die 12 km entfernt ist, und wieder zurück. Mit welchen Stromkosten muss er insgesamt rechnen?</li></ol></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e19s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e19x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e19s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <ol class="ab"><li><var>y</var> = 0,04<var>x</var>; 16,80 €</li><li>201,60 €</li></ol>
+    </div>
+    <div class="pane" id="e19x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p><b>a)</b> 4 € por 100 km dá 4 : 100 = 0,04 € por km (4 cêntimos). Com 0 km não se gasta nada, por isso é proporcional: <span class="nw"><var>y</var> = 0,04<var>x</var></span>. Para 420 km: 0,04·420 = 16,80 €.</p><p><b>b)</b> Por dia são 12 km para lá e 12 km para cá, 24 km. Em 210 dias: 24·210 = 5040 km. Custo: 0,04·5040 = 201,60 €.</p><p>Erro frequente: esquecer o regresso. Só com a ida darias metade, 100,80 €.</p></div>
+        <div class="de" lang="de"><p><b>a)</b> 4 € für 100 km sind 4 : 100 = 0,04 € pro km (4 Cent). Bei 0 km kostet es nichts, also proportional: <span class="nw"><var>y</var> = 0,04<var>x</var></span>. Für 420 km: 0,04·420 = 16,80 €.</p><p><b>b)</b> Pro Tag sind es 12 km hin und 12 km zurück, also 24 km. In 210 Tagen: 24·210 = 5040 km. Kosten: 0,04·5040 = 201,60 €.</p><p>Häufiger Fehler: die Rückfahrt vergessen. Nur mit der Hinfahrt käme die Hälfte heraus, 100,80 €.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="e20">
+    <div class="exh"><span class="exn">20</span><h3><span class="pt">O aquário</span><span class="de" lang="de">Das Aquarium</span></h3><span class="lv" title="mais difícil / schwieriger">●</span><span class="src"><span class="t"><span class="pt">Manual p. 78, n.º 13</span><span class="de">Buch S. 78, Nr. 13</span></span></span></div>
+    <div class="bi">
+      <div class="pt"><p>A Norah quer um aquário que leve 200 litros e experimenta várias áreas para a base.</p></div>
+      <div class="de" lang="de"><p>Norah plant ein Aquarium für 200 Liter und probiert verschiedene Grundflächen aus.</p></div>
+    </div>
+    <div class="sc"><table class="vt"><tr><th><span class="t"><span class="pt">área da base</span><span class="de">Grundfläche</span></span> <var>x</var> (cm²)</th><td>2000</td><td>2500</td><td>4000</td><td>5000</td><td>8000</td></tr><tr><th><span class="t"><span class="pt">altura</span><span class="de">Höhe</span></span> <var>y</var> (cm)</th><td>100</td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td></tr></table></div>
+    <div class="bi">
+      <div class="pt"><ol class="ab"><li>Copia a tabela e completa as alturas.</li><li>Escreve a regra que dá a altura <var>y</var> para a área da base <var>x</var>.</li><li>Escreve a regra para um aquário de 300 litros.</li><li>Que tipo de proporcionalidade é esta? Como é o gráfico?</li></ol></div>
+      <div class="de" lang="de"><ol class="ab"><li>Übertrage die Tabelle und ergänze die Höhen.</li><li>Gib eine Vorschrift an, mit der man zur Grundfläche <var>x</var> die Höhe <var>y</var> berechnet.</li><li>Gib die Vorschrift für ein 300-Liter-Aquarium an.</li><li>Welche Art von Zusammenhang ist das? Wie sieht der Graph aus?</li></ol></div>
+    </div>
+    <div class="acts"><button type="button" class="tg" aria-controls="e20s" aria-expanded="false"><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></button><button type="button" class="tg" aria-controls="e20x" aria-expanded="false"><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></button></div>
+    <div class="pane" id="e20s" hidden>
+      <h4><span class="t"><span class="pt">Solução</span><span class="de">Lösung</span></span></h4>
+      <div class="sc"><table class="vt"><tr><th><var>x</var> (cm²)</th><td>2000</td><td>2500</td><td>4000</td><td>5000</td><td>8000</td></tr><tr><th><var>y</var> (cm)</th><td>100</td><td>80</td><td>50</td><td>40</td><td>25</td></tr></table></div>
+      <div class="bi">
+        <div class="pt"><ol class="ab" style="counter-reset:i 1"><li><span class="nw"><var>y</var> = 200 000 : <var>x</var></span></li><li><span class="nw"><var>y</var> = 300 000 : <var>x</var></span></li><li>Proporcionalidade inversa; o gráfico é uma curva (hipérbole).</li></ol></div>
+        <div class="de" lang="de"><ol class="ab" style="counter-reset:i 1"><li><span class="nw"><var>y</var> = 200 000 : <var>x</var></span></li><li><span class="nw"><var>y</var> = 300 000 : <var>x</var></span></li><li>Antiproportional; der Graph ist eine Kurve (Hyperbel).</li></ol></div>
+      </div>
+    </div>
+    <div class="pane" id="e20x" hidden>
+      <h4><span class="t"><span class="pt">Explicação</span><span class="de">Erklärung</span></span></h4>
+      <div class="bi">
+        <div class="pt"><p><b>Volume = área da base × altura.</b> Primeiro as unidades: 1 L = 1 dm³ = 1000 cm³, por isso 200 L = 200 000 cm³.</p><p>Então <span class="nw"><var>x</var>·<var>y</var> = 200 000</span> e <span class="nw"><var>y</var> = 200 000 : <var>x</var></span>. Confirma com o primeiro par: 2000·100 = 200 000 ✓. Para 2500 cm²: 200 000 : 2500 = 80 cm, e assim por diante.</p><p>Quando a base duplica (2000 → 4000), a altura passa para metade (100 → 50). Isso é proporcionalidade inversa: o produto <var>x</var>·<var>y</var> fica sempre igual. O gráfico não é uma reta, é uma curva que desce cada vez mais devagar (hipérbole).</p><p>Para 300 L = 300 000 cm³ fica <span class="nw"><var>y</var> = 300 000 : <var>x</var></span>.</p></div>
+        <div class="de" lang="de"><p><b>Volumen = Grundfläche · Höhe.</b> Zuerst die Einheiten: 1 l = 1 dm³ = 1000 cm³, also 200 l = 200 000 cm³.</p><p>Dann gilt <span class="nw"><var>x</var>·<var>y</var> = 200 000</span> und <span class="nw"><var>y</var> = 200 000 : <var>x</var></span>. Probe mit dem ersten Paar: 2000·100 = 200 000 ✓. Für 2500 cm²: 200 000 : 2500 = 80 cm, und so weiter.</p><p>Verdoppelt sich die Grundfläche (2000 → 4000), halbiert sich die Höhe (100 → 50). Das ist antiproportional: Das Produkt <var>x</var>·<var>y</var> bleibt immer gleich. Der Graph ist keine Gerade, sondern eine Kurve, die immer langsamer fällt (Hyperbel).</p><p>Für 300 l = 300 000 cm³ gilt <span class="nw"><var>y</var> = 300 000 : <var>x</var></span>.</p></div>
+      </div>
+      <div class="fig" data-g="e20x" data-alt="Altura do aquário / Höhe des Aquariums"></div>
+    </div>
+  </article>
+</section>
+
+<footer class="w"><p class="st"><span class="pt">Ficha de apoio às explicações, preparada por Bernardo Teles a partir do capítulo III do manual de Matemática (pp. 60–78). Os enunciados foram reescritos e alguns exercícios adaptados.</span><span class="de" lang="de">Lernblatt für die Nachhilfe von Bernardo Teles, nach Kapitel III des Mathematikbuchs (S. 60–78). Die Aufgabentexte wurden neu formuliert, einige Aufgaben angepasst.</span></p></footer>
+
+<script>
+{
+const D=document,R=D.documentElement;
+const btns=[...D.querySelectorAll('#lang button')];
+const setLang=l=>{if(l!=='pt'&&l!=='de')l='both';R.dataset.lang=l;R.lang=l==='de'?'de':'pt';btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));try{localStorage.setItem('fl-lang',l)}catch(e){}};
+setLang(R.dataset.lang);
+btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+
+const nf=v=>{const r=Math.round(v*1000)/1000;return (r<0?'−':'')+String(Math.abs(r)).replace('.',',')};
+const f2=v=>v.toFixed(1);
+const C={ink:'var(--ink)',m:'var(--m)',c:'var(--c)',mut:'var(--mut)',k2:'var(--k2)',k3:'var(--k3)',k4:'var(--k4)'};
+const col=k=>C[k]||C.ink;
+let uid=0;
+
+function plot(sp,W){
+  const [x0,x1]=sp.x,[y0,y1]=sp.y,xr=x1-x0,yr=y1-y0,eq=sp.eq!==false,small=W<420;
+  const pl=sp.pl??(eq?24:44),pr=sp.pr??22,pt=sp.pt??22,pb=sp.pb??26;
+  let ux,uy,H,ox=pl;
+  if(eq){const maxH=sp.maxH??(small?380:500);let u=(W-pl-pr)/xr;H=pt+pb+u*yr;if(H>maxH){u=(maxH-pt-pb)/yr;H=maxH;ox=pl+((W-pl-pr)-u*xr)/2}ux=uy=u}
+  else{H=Math.round(Math.max(220,Math.min(sp.maxH??380,W*(sp.ar??.56))));ux=(W-pl-pr)/xr;uy=(H-pt-pb)/yr}
+  const X=x=>ox+(x-x0)*ux,Y=y=>pt+(y1-y)*uy;
+  const ax=(x0<=0&&x1>=0)?0:x0,ay=(y0<=0&&y1>=0)?0:y0,AX=X(ax),AY=Y(ay),org=ax===0&&ay===0;
+  const id='cp'+(++uid);
+  let s=`<defs><clipPath id="${id}"><rect x="${f2(X(x0))}" y="${f2(Y(y1))}" width="${f2(xr*ux)}" height="${f2(yr*uy)}"/></clipPath></defs>`;
+  const gx=sp.gx??(eq?(ux>=44?.5:1):sp.xt),gy=sp.gy??(eq?(uy>=44?.5:1):sp.yt);
+  let g='';
+  for(let v=Math.ceil(x0/gx-1e-9)*gx;v<=x1+1e-9;v+=gx)g+=`M${f2(X(v))} ${f2(Y(y0))}V${f2(Y(y1))}`;
+  for(let v=Math.ceil(y0/gy-1e-9)*gy;v<=y1+1e-9;v+=gy)g+=`M${f2(X(x0))} ${f2(Y(v))}H${f2(X(x1))}`;
+  s+=`<path d="${g}" stroke="var(--grid)" stroke-width="1" fill="none"/>`;
+  s+=`<path d="M${f2(X(x0))} ${f2(AY)}H${f2(X(x1)+12)}M${f2(AX)} ${f2(Y(y0))}V${f2(Y(y1)-12)}" stroke="var(--ink)" stroke-width="1.3" fill="none"/>`;
+  s+=`<path d="M${f2(X(x1)+16)} ${f2(AY)}l-9 -4.5v9zM${f2(AX)} ${f2(Y(y1)-16)}l-4.5 9h9z" fill="var(--ink)"/>`;
+  const xt=small&&sp.xts?sp.xts:(sp.xt??(ux>=26?1:2)),yt=small&&sp.yts?sp.yts:(sp.yt??(uy>=26?1:2));
+  let tk='',lb='';
+  if(!sp.nol){
+    for(let v=Math.ceil(x0/xt-1e-9)*xt;v<=x1+1e-9;v+=xt){if(org&&Math.abs(v)<1e-9)continue;tk+=`M${f2(X(v))} ${f2(AY-3)}v6`;lb+=`<text x="${f2(X(v))}" y="${f2(AY+17)}" text-anchor="middle">${nf(v)}</text>`}
+    for(let v=Math.ceil(y0/yt-1e-9)*yt;v<=y1+1e-9;v+=yt){if(org&&Math.abs(v)<1e-9)continue;if(!org&&Math.abs(v-ay)<1e-9)continue;tk+=`M${f2(AX-3)} ${f2(Y(v))}h6`;lb+=`<text x="${f2(AX-7)}" y="${f2(Y(v)+4.5)}" text-anchor="end">${nf(v)}</text>`}
+    if(org)lb+=`<text x="${f2(AX-6)}" y="${f2(AY+16)}" text-anchor="end">0</text>`;
+    else lb+=`<text x="${f2(AX-7)}" y="${f2(AY+4.5)}" text-anchor="end">${nf(ay)}</text>`;
+  }
+  s+=`<path d="${tk}" stroke="var(--ink)" stroke-width="1.2"/>`;
+  lb+=`<text class="an" x="${f2(X(x1)+16)}" y="${f2(AY-9)}" text-anchor="end">${sp.xn||'x'}</text><text class="an" x="${f2(AX+10)}" y="${f2(Y(y1)-6)}" text-anchor="start">${sp.yn||'y'}</text>`;
+  let ln='',mk='',tx='';
+  const clip=(m,c)=>{if(m===0)return(c>=y0&&c<=y1)?[x0,x1]:null;const a=(y0-c)/m,b=(y1-c)/m,lo=Math.max(x0,Math.min(a,b)),hi=Math.min(x1,Math.max(a,b));return lo<hi?[lo,hi]:null};
+  const lab=(it,lo,hi,k)=>{let x,y,a,dx,dy;
+    if(it.at!==undefined){x=it.at;y=it.m*x+it.c;[dx,dy]=it.ld||[8,-8];a=it.la||'start'}
+    else{x=it.end==='lo'?lo:hi;y=it.m*x+it.c;
+      if(Math.abs(y-y1)<1e-6){dx=it.m>0?-8:8;dy=17;a=it.m>0?'end':'start'}
+      else if(Math.abs(y-y0)<1e-6){dx=it.m<0?-8:8;dy=-9;a=it.m<0?'end':'start'}
+      else{dx=-6;dy=-10;a='end'}}
+    return `<text class="${it.cls||'nm'}" x="${f2(X(x)+dx)}" y="${f2(Y(y)+dy)}" text-anchor="${a}" style="fill:${k}">${it.lab}</text>`};
+  for(const it of sp.items||[]){
+    const k=col(it.col),w=it.w||2.4,da=it.dash?' stroke-dasharray="7 5"':'';
+    if(it.t==='ln'){const r=clip(it.m,it.c);if(!r)continue;const [lo,hi]=r;
+      ln+=`<line x1="${f2(X(lo))}" y1="${f2(Y(it.m*lo+it.c))}" x2="${f2(X(hi))}" y2="${f2(Y(it.m*hi+it.c))}" style="stroke:${k}" stroke-width="${w}"${da}/>`;
+      if(it.lab)tx+=lab(it,lo,hi,k)}
+    else if(it.t==='fn'){const [a,b]=it.d||[x0,x1],n=it.n||160;let d='',on=false;
+      for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=it.f(x);if(!isFinite(y)||y<y0-yr||y>y1+yr){on=false;continue}d+=(on?'L':'M')+f2(X(x))+' '+f2(Y(y));on=true}
+      ln+=`<path d="${d}" fill="none" style="stroke:${k}" stroke-width="${w}" stroke-linejoin="round" clip-path="url(#${id})"${da}/>`;
+      if(it.lab){const x=it.at,y=it.f(x),[dx,dy]=it.ld||[8,-8];tx+=`<text class="${it.cls||'nm'}" x="${f2(X(x)+dx)}" y="${f2(Y(y)+dy)}" text-anchor="${it.la||'start'}" style="fill:${k}">${it.lab}</text>`}}
+    else if(it.t==='pl'){const d=it.p.map((q,i)=>(i?'L':'M')+f2(X(q[0]))+' '+f2(Y(q[1]))).join('');
+      ln+=`<path d="${d}" fill="none" style="stroke:${k}" stroke-width="${w}" stroke-linejoin="round" clip-path="url(#${id})"${da}/>`;
+      if(it.dots)mk+=it.p.map(q=>`<circle cx="${f2(X(q[0]))}" cy="${f2(Y(q[1]))}" r="3.6" style="fill:${k}"/>`).join('')}
+    else if(it.t==='circ'){ln+=`<circle cx="${f2(X(it.cx))}" cy="${f2(Y(it.cy))}" r="${f2(it.r*ux)}" fill="none" style="stroke:${k}" stroke-width="${w}"/>`}
+    else if(it.t==='rect'){ln=`<rect x="${f2(X(it.x))}" y="${f2(Y(it.y+it.h))}" width="${f2(it.w*ux)}" height="${f2(it.h*uy)}" style="fill:${k};fill-opacity:.1;stroke:${k}" stroke-dasharray="4 3"/>`+ln}
+    else if(it.t==='seg'){const [xa,ya]=it.a,[xb,yb]=it.b,X1=X(xa),Y1=Y(ya),X2=X(xb),Y2=Y(yb);
+      ln+=`<line x1="${f2(X1)}" y1="${f2(Y1)}" x2="${f2(X2)}" y2="${f2(Y2)}" style="stroke:${k}" stroke-width="${w}"${da} stroke-linecap="round"/>`;
+      if(it.arrow){const t=Math.atan2(Y2-Y1,X2-X1),c=Math.cos(t),sn=Math.sin(t),bx=X2-10*c,by=Y2-10*sn;mk+=`<path d="M${f2(X2)} ${f2(Y2)}L${f2(bx-5*sn)} ${f2(by+5*c)}L${f2(bx+5*sn)} ${f2(by-5*c)}Z" style="fill:${k}"/>`}}
+    else if(it.t==='gd'){const p=it.only==='v'?`M${f2(X(it.x))} ${f2(AY)}V${f2(Y(it.y))}`:it.only==='h'?`M${f2(X(it.x))} ${f2(Y(it.y))}H${f2(AX)}`:`M${f2(X(it.x))} ${f2(AY)}V${f2(Y(it.y))}H${f2(AX)}`;
+      ln=`<path d="${p}" fill="none" style="stroke:${it.col?k:'var(--mut)'}" stroke-width="1.4" stroke-dasharray="4 4"/>`+ln}
+    else if(it.t==='vl'){const X1=X(it.x);ln+=`<line x1="${f2(X1)}" y1="${f2(Y(y0))}" x2="${f2(X1)}" y2="${f2(Y(y1))}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/>`;
+      if(it.seg)mk+=`<line x1="${f2(X1)}" y1="${f2(Y(it.seg[0]))}" x2="${f2(X1)}" y2="${f2(Y(it.seg[1]))}" stroke="var(--ink)" stroke-width="6"/>`;
+      for(const yy of it.ys||[])mk+=`<circle cx="${f2(X1)}" cy="${f2(Y(yy))}" r="5" fill="var(--ink)" style="stroke:var(--halo,var(--bg))" stroke-width="2"/>`}
+    else if(it.t==='tri'){const {x,y,dx,dy}=it,P=`${f2(X(x))},${f2(Y(y))} ${f2(X(x+dx))},${f2(Y(y))} ${f2(X(x+dx))},${f2(Y(y+dy))}`;
+      mk+=`<polygon points="${P}" style="fill:var(--m);fill-opacity:.13;stroke:var(--m)" stroke-width="2.2" stroke-linejoin="round" clip-path="url(#${id})"/>`;
+      if(!it.nol){const hx=X(x+dx/2),hy=Y(y)+(dy>=0?17:-8);let vy=Y(y+dy/2)+4.5;vy=Math.max(pt+10,Math.min(pt+yr*uy-4,vy));
+        tx+=`<text class="tl" x="${f2(hx)}" y="${f2(hy)}" text-anchor="middle">${it.lx??nf(dx)}</text><text class="tl" x="${f2(X(x+dx)+(dx>=0?7:-7))}" y="${f2(vy)}" text-anchor="${dx>=0?'start':'end'}">${it.ly??nf(dy)}</text>`}}
+    else if(it.t==='pt'){mk+=`<circle cx="${f2(X(it.x))}" cy="${f2(Y(it.y))}" r="${it.r||4.6}" style="fill:${k};stroke:var(--halo,var(--bg))" stroke-width="2"/>`;
+      if(it.lab){const [dx,dy]=it.ld||[8,-9];tx+=`<text class="${it.cls||(it.col==='c'?'cl':'b')}" x="${f2(X(it.x)+dx)}" y="${f2(Y(it.y)+dy)}" text-anchor="${it.la||'start'}"${it.col&&it.col!=='c'&&it.col!=='ink'?` style="fill:${k}"`:''}>${it.lab}</text>`}}
+    else if(it.t==='txt'){const [dx,dy]=it.ld||[0,0];tx+=`<text class="${it.cls||'b'}" x="${f2(X(it.x)+dx)}" y="${f2(Y(it.y)+dy)}" text-anchor="${it.la||'middle'}"${it.col?` style="fill:${k}"`:''}>${it.s}</text>`}
+  }
+  s+=ln+mk+lb+tx;
+  return {H:Math.round(H),svg:`<svg width="${W}" height="${Math.round(H)}" viewBox="0 0 ${W} ${Math.round(H)}" role="img">${s}</svg>`};
+}
+
+const sm=D.getElementById('sm'),sc=D.getElementById('sc'),ro=D.getElementById('ro'),eqEl=D.getElementById('eq');
+const K=[[0,-2.1],[2,-3.2],[4,-3.8],[6,-3.2],[8,-1.4],[10,3.1],[12,6.4],[14,6.9],[16,5.8],[18,3.5],[20,1.2],[22,0],[24,-1.1]];
+const SN=[[9,7],[10,7],[11,7],[12,12],[13,17],[14,25],[15,28],[16,27],[17,22]];
+const q1=x=>4-(x-1)**2;
+const fA=x=>.12*(x-2.5)**3+2.5;
+const pC=[[.3,3],[1.1,1.8],[1.9,4],[3,4],[4.2,1.4],[4.8,2]];
+const pD=[[.5,1],[2,1],[2,2.5],[3.5,2.5],[3.5,4],[4.7,4]];
+const t2b=[];for(let i=0;i<=80;i++){const y=.2+4.6*i/80;t2b.push([.5*(y-2.5)**2+.5,y])}
+const mini={x:[0,5],y:[0,5],maxH:230};
+const lineMini=(m,c,tri,ptl)=>({x:[-4,4],y:[-4,5],maxH:260,nol:1,items:[{t:'ln',m,c},...(tri?[{t:'tri',...tri}]:[]),{t:'pt',x:0,y:c,col:'c',lab:`(0|${nf(c)})`,ld:[-8,-9],la:'end'},...(ptl?[ptl]:[])]});
+const F={
+  x:()=>{const m=+sm.value,c=+sc.value;return{x:[-8,8],y:[-5,5],maxH:470,items:[{t:'ln',m,c,w:3},...(m?[{t:'tri',x:0,y:c,dx:1,dy:m}]:[]),{t:'pt',x:0,y:c,col:'c',lab:`(0|${nf(c)})`,ld:[-9,-10],la:'end'}]}},
+  t1:{eq:false,x:[0,24],y:[-5,8],ar:.52,xt:2,xts:4,yt:2,gx:1,gy:1,xn:'x (h)',yn:'y (°C)',items:[{t:'gd',x:12,y:6.4},{t:'gd',x:9.5,y:1.975,col:'k3'},{t:'pl',p:K,dots:1},{t:'pt',x:12,y:6.4,lab:'P(12|6,4)',ld:[-10,-10],la:'end'},{t:'pt',x:9.5,y:1.975,col:'k3',lab:'≈ 2 °C',ld:[9,16]}]},
+  t2a:{...mini,items:[{t:'fn',f:x=>.25*(x-2.5)**2+1,d:[0,5]},{t:'vl',x:4,ys:[1.5625]}]},
+  t2b:{...mini,items:[{t:'pl',p:t2b},{t:'vl',x:2,ys:[2.5-Math.sqrt(3),2.5+Math.sqrt(3)]}]},
+  t3:{x:[-3,5],y:[-4,5],items:[{t:'ln',m:1.5,c:0,lab:'g'},{t:'ln',m:-2,c:0,col:'k2',lab:'h'},{t:'ln',m:2/3,c:0,col:'k4',lab:'k'},{t:'tri',x:-2,y:-3,dx:1,dy:1.5},{t:'tri',x:1,y:-2,dx:1,dy:-2},{t:'tri',x:1.5,y:1,dx:3,dy:2}]},
+  t4a:{x:[-3,3],y:[-3,6],maxH:330,nol:1,items:[{t:'ln',m:2,c:0,col:'mut',dash:1,lab:'g',end:'lo',cls:'nm'},{t:'ln',m:2,c:3,lab:'h',at:-2.4,ld:[-8,4],la:'end'},{t:'seg',a:[1,2],b:[1,5],col:'c',w:2.4,arrow:1},{t:'txt',x:1,y:3.5,s:'+3',col:'c',ld:[8,4],la:'start'},{t:'pt',x:0,y:3,col:'c',lab:'(0|3)',ld:[-8,-6],la:'end'}]},
+  t4b:{x:[-3,5],y:[-3,3],maxH:330,nol:1,items:[{t:'ln',m:.5,c:-1},{t:'tri',x:0,y:-1,dx:2,dy:1},{t:'pt',x:0,y:-1,col:'c',lab:'P(0|−1)',ld:[-8,16],la:'end'},{t:'pt',x:2,y:0,lab:'Q(2|0)',ld:[-6,-10],la:'end'}]},
+  t5a:{x:[0,5],y:[0,8],maxH:330,items:[{t:'ln',m:1.5,c:0,lab:'g',at:4.9,ld:[-4,14],la:'end'},{t:'ln',m:1.5,c:1,col:'k3',lab:'h',at:3.5,ld:[-10,-2],la:'end'},{t:'pt',x:2,y:3},{t:'pt',x:4,y:6},{t:'pt',x:2,y:4,col:'k3'},{t:'pt',x:4,y:7,col:'k3'}]},
+  t5b:{x:[0,13],y:[0,13],maxH:330,xt:2,yt:2,items:[{t:'rect',x:0,y:0,w:3,h:8,col:'k4'},{t:'fn',f:x=>24/x,d:[1.7,13]},{t:'pt',x:2,y:12},{t:'pt',x:3,y:8,lab:'(3|8)'},{t:'pt',x:4,y:6},{t:'pt',x:6,y:4},{t:'pt',x:8,y:3},{t:'pt',x:12,y:2}]},
+  e1q:{x:[-2,5],y:[-3,5],maxH:440,items:[{t:'fn',f:q1,d:[-1.6,3.6]}]},
+  e1x:{x:[-2,5],y:[-3,5],maxH:440,items:[{t:'gd',x:2,y:3,col:'k3'},{t:'fn',f:q1,d:[-1.6,3.6]},{t:'pt',x:0,y:3,col:'k3'},{t:'pt',x:2,y:3,col:'k3'},{t:'pt',x:-1,y:0,lab:'(−1|0)',ld:[-6,-10],la:'end'},{t:'pt',x:3,y:0,lab:'(3|0)',ld:[8,-10]},{t:'pt',x:1,y:4,lab:'(1|4)',ld:[0,-12],la:'middle'}]},
+  e2s:{eq:false,x:[8,18],y:[0,30],ar:.55,xt:1,xts:2,yt:5,gx:1,gy:5,xn:'x (h)',yn:'y (cm)',items:[{t:'gd',x:12.5,y:14.5,col:'k3'},{t:'gd',x:13.375,y:20,col:'k3'},{t:'pl',p:SN,dots:1},{t:'seg',a:[13,17],b:[14,25],col:'m',w:4.5},{t:'txt',x:14,y:22.5,s:'+8 cm',col:'m',ld:[10,4],la:'start'},{t:'pt',x:12.5,y:14.5,col:'k3',lab:'≈ 14,5',ld:[-8,-8],la:'end'},{t:'pt',x:13.375,y:20,col:'k3',lab:'≈ 13:20',ld:[-8,-8],la:'end'}]},
+  e3a:{...mini,items:[{t:'fn',f:fA,d:[.2,4.8]}]},
+  e3b:{...mini,items:[{t:'circ',cx:2.5,cy:2.5,r:1.5}]},
+  e3c:{...mini,items:[{t:'pl',p:pC}]},
+  e3d:{...mini,items:[{t:'pl',p:pD}]},
+  e3ax:{...mini,items:[{t:'fn',f:fA,d:[.2,4.8]},{t:'vl',x:3.5,ys:[fA(3.5)]}]},
+  e3bx:{...mini,items:[{t:'circ',cx:2.5,cy:2.5,r:1.5},{t:'vl',x:2.5,ys:[1,4]}]},
+  e3cx:{...mini,items:[{t:'pl',p:pC},{t:'vl',x:2.5,ys:[4]}]},
+  e3dx:{...mini,items:[{t:'pl',p:pD},{t:'vl',x:2,seg:[1,2.5],ys:[1,2.5]}]},
+  e8q:{x:[-4,4],y:[-4,4],maxH:440,items:[{t:'ln',m:2,c:0,lab:'g'},{t:'ln',m:.5,c:0,col:'k2',lab:'h'},{t:'ln',m:-1,c:0,col:'k3',lab:'i',at:-3.4,ld:[10,0]},{t:'ln',m:-1/3,c:0,col:'k4',lab:'k'}]},
+  e8a:{x:[-4,4],y:[-4,4],maxH:250,nol:1,items:[{t:'ln',m:2,c:0},{t:'tri',x:0,y:0,dx:1,dy:2},{t:'pt',x:1,y:2,lab:'(1|2)',ld:[10,4]}]},
+  e8b:{x:[-4,4],y:[-4,4],maxH:250,nol:1,items:[{t:'ln',m:.5,c:0},{t:'tri',x:0,y:0,dx:2,dy:1},{t:'pt',x:2,y:1,lab:'(2|1)',ld:[-4,-12],la:'end'}]},
+  e8c:{x:[-4,4],y:[-4,4],maxH:250,nol:1,items:[{t:'ln',m:-1,c:0},{t:'tri',x:0,y:0,dx:1,dy:-1},{t:'pt',x:1,y:-1,lab:'(1|−1)',ld:[-8,18],la:'end'}]},
+  e8d:{x:[-4,4],y:[-4,4],maxH:250,nol:1,items:[{t:'ln',m:-1/3,c:0},{t:'tri',x:0,y:0,dx:3,dy:-1},{t:'pt',x:3,y:-1,lab:'(3|−1)',ld:[-4,20],la:'middle'}]},
+  e9a:{x:[-2,5],y:[-4,5],maxH:300,nol:1,items:[{t:'ln',m:1/3,c:0},{t:'tri',x:0,y:0,dx:3,dy:1},{t:'pt',x:3,y:1,lab:'(3|1)',ld:[-4,-12],la:'end'}]},
+  e9b:{x:[-2,5],y:[-4,5],maxH:300,nol:1,items:[{t:'ln',m:-.75,c:0},{t:'tri',x:0,y:0,dx:4,dy:-3},{t:'pt',x:4,y:-3,lab:'(4|−3)',ld:[-6,20],la:'end'}]},
+  e9c:{x:[-2,5],y:[-4,5],maxH:300,nol:1,items:[{t:'ln',m:1.25,c:0},{t:'tri',x:0,y:0,dx:4,dy:5},{t:'pt',x:4,y:5,lab:'(4|5)',ld:[-10,4],la:'end'}]},
+  e10x:{x:[0,3],y:[0,3],maxH:360,xt:1,yt:1,items:[{t:'ln',m:.3,c:0,col:'k2',lab:'30 %',cls:'b'},{t:'ln',m:1,c:0,lab:'100 % (45°)',cls:'b',at:2.25,ld:[8,12]},{t:'ln',m:2,c:0,col:'k4',lab:'200 %',cls:'b'},{t:'seg',a:[0,0],b:[1,0],col:'m',w:3.5},{t:'seg',a:[1,0],b:[1,2],col:'m',w:2.4},{t:'pt',x:1,y:.3,col:'k2'},{t:'pt',x:1,y:1},{t:'pt',x:1,y:2,col:'k4'},{t:'txt',x:.5,y:0,s:'1 m',col:'m',ld:[0,-8]}]},
+  e12s:{x:[-2,4],y:[-5,5],maxH:460,items:[{t:'ln',m:2,c:-3,lab:'g'},{t:'ln',m:-4,c:1,col:'k2',lab:'h'},{t:'pt',x:0,y:-3},{t:'pt',x:1,y:-1},{t:'pt',x:0,y:1,col:'k2'},{t:'pt',x:1,y:-3,col:'k2'}]},
+  e12a:lineMini(2,-3,{x:0,y:-3,dx:1,dy:2},{t:'pt',x:1,y:-1,lab:'(1|−1)',ld:[9,6]}),
+  e12b:lineMini(-4,1,{x:0,y:1,dx:1,dy:-4},{t:'pt',x:1,y:-3,lab:'(1|−3)',ld:[9,6]}),
+  e13q:{x:[-4,4],y:[-4,5],maxH:460,items:[{t:'ln',m:1,c:1,lab:'g',at:2.6,ld:[-10,-4],la:'end'},{t:'ln',m:-2,c:3,col:'k2',lab:'h',at:-.7,ld:[10,0]},{t:'ln',m:.5,c:-3,col:'k3',lab:'i',at:3,ld:[0,18],la:'middle'},{t:'ln',m:0,c:2,col:'k4',lab:'k',at:-3.6,ld:[0,-9],la:'middle'}]},
+  e13a:lineMini(1,1,{x:0,y:1,dx:1,dy:1}),
+  e13b:lineMini(-2,3,{x:0,y:3,dx:1,dy:-2}),
+  e13c:lineMini(.5,-3,{x:0,y:-3,dx:2,dy:1}),
+  e13d:lineMini(0,2,null),
+  e15x:{eq:false,x:[0,12],y:[0,30],ar:.55,xt:1,xts:2,yt:5,gx:1,gy:5,xn:'x (km)',yn:'y (€)',items:[{t:'gd',x:9,y:21,col:'k3'},{t:'ln',m:2,c:3},{t:'tri',x:7,y:17,dx:3,dy:6,lx:'3 km',ly:'6 €'},{t:'pt',x:7,y:17},{t:'pt',x:10,y:23},{t:'pt',x:9,y:21,col:'k3',lab:'(9|21)',ld:[-8,-9],la:'end'},{t:'pt',x:0,y:3,col:'c',lab:'3 €',ld:[-9,5],la:'end'}]},
+  e16x:{eq:false,x:[0,14],y:[0,11],ar:.55,xt:1,xts:2,yt:1,yts:2,gx:1,gy:1,xn:'x (h)',yn:'y (cm)',items:[{t:'gd',x:4,y:7,col:'k3'},{t:'ln',m:-.75,c:10},{t:'tri',x:0,y:10,dx:4,dy:-3,lx:'4 h',ly:'−3 cm'},{t:'pt',x:4,y:7,col:'k3',lab:'(4|7)',ld:[-8,16],la:'end'},{t:'pt',x:0,y:10,col:'c'},{t:'pt',x:40/3,y:0,lab:'≈ 13,3 h',ld:[2,-34],la:'end'}]},
+  e20x:{eq:false,x:[0,9000],y:[0,140],ar:.55,xt:1000,xts:2000,yt:20,gx:500,gy:10,pl:40,xn:'x (cm²)',yn:'y (cm)',items:[{t:'fn',f:x=>300000/x,d:[2150,9000],col:'k3',dash:1,lab:'300 L',at:7000,ld:[4,-10],cls:'b'},{t:'fn',f:x=>200000/x,d:[1430,9000],lab:'200 L',at:6500,ld:[0,-10],la:'middle',cls:'b'},{t:'pt',x:2000,y:100},{t:'pt',x:2500,y:80},{t:'pt',x:4000,y:50},{t:'pt',x:5000,y:40},{t:'pt',x:8000,y:25}]}
+};
+
+const draw=el=>{const sp=F[el.dataset.g];if(!sp)return;const W=Math.floor(el.clientWidth);if(!W)return;const o=plot(typeof sp==='function'?sp():sp,W);el.style.height=o.H+'px';el.innerHTML=o.svg;const s=el.firstChild;if(el.dataset.alt)s.setAttribute('aria-label',el.dataset.alt);el._w=W};
+const figObs=new ResizeObserver(es=>{for(const e of es){const el=e.target,W=Math.floor(e.contentRect.width);if(W&&W!==el._w){el._w=W;setTimeout(()=>draw(el),0)}}});
+const figs=[...D.querySelectorAll('.fig[data-g]')];
+figs.forEach(el=>{if(el.offsetParent!==null)draw(el)});
+figs.forEach(el=>figObs.observe(el));
+D.addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;const p=D.getElementById(b.getAttribute('aria-controls'));if(!p)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));p.hidden=!o;if(o)p.querySelectorAll('.fig[data-g]').forEach(draw)});
+
+const gx=D.querySelector('.fig[data-g="x"]');
+const upd=()=>{const m=+sm.value,c=+sc.value;
+  D.getElementById('om').textContent=nf(m);D.getElementById('oc').textContent=nf(c);
+  const mx=m===1?'<var>x</var>':m===-1?'−<var>x</var>':nf(m)+'<var>x</var>';
+  let e='<var>y</var> = ';
+  if(m===0&&c===0)e+='0';
+  else if(m===0)e+=`<span class="cv">${nf(c)}</span>`;
+  else{e+=`<span class="mv">${mx}</span>`;if(c>0)e+=` + <span class="cv">${nf(c)}</span>`;else if(c<0)e+=` − <span class="cv">${nf(-c)}</span>`}
+  eqEl.innerHTML=e;
+  const mP=m>0?`por cada 1 para a direita, a reta sobe ${nf(m)}.`:m<0?`por cada 1 para a direita, a reta desce ${nf(-m)}.`:'a reta é horizontal.';
+  const mD=m>0?`Pro 1 nach rechts geht es ${nf(m)} nach oben.`:m<0?`Pro 1 nach rechts geht es ${nf(-m)} nach unten.`:'Die Gerade ist waagerecht.';
+  const pP=c===0&&m!==0?'Proporcional: é uma reta que passa na origem.':c===0?'É o próprio eixo dos <var>x</var>.':'Não é proporcional: não passa na origem.';
+  const prD=c===0&&m!==0?'Proportional: Gerade durch den Ursprung.':c===0?'Das ist die <var>x</var>-Achse selbst.':'Nicht proportional: Die Gerade geht nicht durch den Ursprung.';
+  ro.innerHTML=`<p class="pt"><span class="mv"><var>m</var> = ${nf(m)}</span>: ${mP}<br><span class="cv"><var>c</var> = ${nf(c)}</span>: corta o eixo dos <var>y</var> em (0|${nf(c)}).<br>${pP}</p><p class="de" lang="de"><span class="mv"><var>m</var> = ${nf(m)}</span>: ${mD}<br><span class="cv"><var>c</var> = ${nf(c)}</span>: Die Gerade schneidet die <var>y</var>-Achse in (0|${nf(c)}).<br>${prD}</p>`;
+  if(gx._w)draw(gx)};
+sm.addEventListener('input',upd);sc.addEventListener('input',upd);
+D.getElementById('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sm.value=b.dataset.m;sc.value=b.dataset.c;upd()});
+upd();
+}
+</script>
+</body>
+</html>
